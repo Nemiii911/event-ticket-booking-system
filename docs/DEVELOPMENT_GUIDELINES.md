@@ -28,7 +28,7 @@ Every work item MUST follow the **Red-Green-Refactor** cycle:
   Implemented User model, repository, service, and controller using TDD.
 
 
-  Co-authored-by: Antigravity <antigravity@users.noreply.github.com>
+  Co-authored-by: Gemini <gemini@noreply.google.com>
   ```
 
 ## 4. Evidence & Assessment Deliverables
