@@ -1,0 +1,11 @@
+﻿
+> event-ticket-booking-frontend@1.0.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+  ok 1 e2e\app.spec.ts:10:3 › EventPulse Full-Stack E2E (WI-015) › Admin creates event & adds seats; User registers, searches, books, and cancels (1.6s)
+
+  1 passed (2.6s)
+
