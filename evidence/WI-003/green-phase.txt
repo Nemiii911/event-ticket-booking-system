@@ -1,0 +1,40 @@
+﻿
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [32m✓[39m tests/integration/auth.register.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 360[2mms[22m[39m
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 61[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 11:17:45
+[2m   Duration [22m 3.55s[2m (transform 97ms, setup 0ms, collect 2.39s, tests 444ms, environment 0ms, prepare 248ms)[22m
+
+
+--- LINT ---
+
+> event-ticket-booking-backend@1.0.0 lint
+> eslint src tests
+
+
+C:\Users\praty\Downloads\Event-Ticket-Booking-System\backend\src\types\express.d.ts
+  4:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-namespace')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+
+--- TYPECHECK ---
+
+> event-ticket-booking-backend@1.0.0 typecheck
+> tsc --noEmit
+
+
