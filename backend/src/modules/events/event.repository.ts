@@ -1,6 +1,6 @@
 import { FilterQuery } from 'mongoose';
 import { EventDocument, EventModel } from './event.model.js';
-import { SearchEventsDto } from './event.validators.js';
+import { SearchEventsDto, UpdateEventDto } from './event.validators.js';
 
 export interface CreateEventRecord {
   eventCode: string;
@@ -19,6 +19,9 @@ export interface IEventRepository {
   create(input: CreateEventRecord): Promise<EventDocument>;
   findUpcoming(now: Date): Promise<EventDocument[]>;
   search(criteria: SearchEventsDto): Promise<EventDocument[]>;
+  updateById(id: string, data: UpdateEventDto): Promise<EventDocument | null>;
+  deleteById(id: string): Promise<EventDocument | null>;
+  addSeats(id: string, seats: number): Promise<EventDocument | null>;
 }
 
 function escapeRegex(value: string): string {
@@ -74,5 +77,28 @@ export class EventRepository implements IEventRepository {
     }
 
     return EventModel.find(filter).sort({ dateTime: 1 }).exec();
+  }
+
+  async updateById(
+    id: string,
+    data: UpdateEventDto
+  ): Promise<EventDocument | null> {
+    return EventModel.findByIdAndUpdate(
+      id,
+      { $set: data },
+      { new: true, runValidators: true }
+    ).exec();
+  }
+
+  async deleteById(id: string): Promise<EventDocument | null> {
+    return EventModel.findByIdAndDelete(id).exec();
+  }
+
+  async addSeats(id: string, seats: number): Promise<EventDocument | null> {
+    return EventModel.findByIdAndUpdate(
+      id,
+      { $inc: { seatsAvailable: seats } },
+      { new: true }
+    ).exec();
   }
 }

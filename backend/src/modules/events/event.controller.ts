@@ -1,6 +1,11 @@
 import { NextFunction, Request, Response } from 'express';
 import { EventService } from './event.service.js';
-import { CreateEventDto, SearchEventsDto } from './event.validators.js';
+import {
+  AddSeatsDto,
+  CreateEventDto,
+  SearchEventsDto,
+  UpdateEventDto,
+} from './event.validators.js';
 
 export class EventController {
   constructor(private readonly eventService: EventService) {}
@@ -44,6 +49,49 @@ export class EventController {
         req.validatedQuery as SearchEventsDto
       );
       res.status(200).json({ events });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  update = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const event = await this.eventService.updateEvent(
+        req.params.id as string,
+        req.body as UpdateEventDto
+      );
+      res.status(200).json({ event });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  remove = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      await this.eventService.deleteEvent(req.params.id as string);
+      res.status(200).json({ message: 'Event deleted successfully' });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  addSeats = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const { seats } = req.body as AddSeatsDto;
+      const event = await this.eventService.addSeats(req.params.id as string, seats);
+      res.status(200).json({ event });
     } catch (err) {
       next(err);
     }

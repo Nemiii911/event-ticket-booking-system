@@ -69,3 +69,47 @@ export const searchEventsSchema = z
   );
 
 export type SearchEventsDto = z.infer<typeof searchEventsSchema>;
+
+export const eventIdParamSchema = z.object({
+  id: z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid event ID format'),
+});
+
+export const updateEventSchema = z
+  .object({
+    eventCode: z
+      .string()
+      .trim()
+      .min(2)
+      .max(30)
+      .transform((v) => v.toUpperCase())
+      .optional(),
+    name: z.string().trim().min(2).max(150).optional(),
+    venue: z.string().trim().min(2).max(150).optional(),
+    category: z
+      .string()
+      .trim()
+      .min(2)
+      .max(60)
+      .transform((v) => v.toLowerCase())
+      .optional(),
+    dateTime: z.coerce
+      .date()
+      .refine((d) => !Number.isNaN(d.getTime()), 'Invalid date and time')
+      .optional(),
+    ticketPrice: z.number().finite().min(0).optional(),
+    seatsAvailable: z.number().int().min(0).optional(),
+  })
+  .refine((obj) => Object.keys(obj).length > 0, {
+    message: 'At least one field must be provided for update',
+  });
+
+export type UpdateEventDto = z.infer<typeof updateEventSchema>;
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({ required_error: 'Seats count is required' })
+    .int('Seats must be a whole number')
+    .min(1, 'Seats to add must be at least 1'),
+});
+
+export type AddSeatsDto = z.infer<typeof addSeatsSchema>;

@@ -1,7 +1,7 @@
 import { AppError } from '../../shared/errors/AppError.js';
 import { EventDocument } from './event.model.js';
 import { IEventRepository } from './event.repository.js';
-import { CreateEventDto, SearchEventsDto } from './event.validators.js';
+import { CreateEventDto, SearchEventsDto, UpdateEventDto } from './event.validators.js';
 
 export interface EventResponseDto {
   id: string;
@@ -63,5 +63,47 @@ export class EventService {
   async searchEvents(criteria: SearchEventsDto): Promise<EventResponseDto[]> {
     const events = await this.eventRepository.search(criteria);
     return events.map(toEventDto);
+  }
+
+  /**
+   * Updates an event while enforcing unique eventCode (BR-001).
+   */
+  async updateEvent(
+    id: string,
+    dto: UpdateEventDto
+  ): Promise<EventResponseDto> {
+    if (dto.eventCode) {
+      const existing = await this.eventRepository.findByCode(dto.eventCode);
+      if (existing && existing._id.toString() !== id) {
+        throw AppError.conflict(`Event with code "${dto.eventCode}" already exists`);
+      }
+    }
+
+    const updated = await this.eventRepository.updateById(id, dto);
+    if (!updated) {
+      throw AppError.notFound('Event not found');
+    }
+    return toEventDto(updated);
+  }
+
+  /**
+   * Deletes an event by ID.
+   */
+  async deleteEvent(id: string): Promise<void> {
+    const deleted = await this.eventRepository.deleteById(id);
+    if (!deleted) {
+      throw AppError.notFound('Event not found');
+    }
+  }
+
+  /**
+   * Atomically adds seats to an event.
+   */
+  async addSeats(id: string, seats: number): Promise<EventResponseDto> {
+    const updated = await this.eventRepository.addSeats(id, seats);
+    if (!updated) {
+      throw AppError.notFound('Event not found');
+    }
+    return toEventDto(updated);
   }
 }
