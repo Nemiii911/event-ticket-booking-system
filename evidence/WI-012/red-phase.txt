@@ -1,0 +1,1139 @@
+﻿
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [32m✓[39m tests/auth.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1362[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mLoginPage validates inputs and logs in via API [33m662[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mRegisterPage validates inputs and registers via API [33m658[2mms[22m[39m
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[90m 87[2mms[22m[39m
+ [31m❯[39m tests/events.booking.test.tsx [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 461[2mms[22m[39m
+[31m   [31m×[31m Ticket Booking Flow (WI-012)[2m > [22mopens booking modal, validates quantity, and submits POST /api/events/:id/book[90m 234[2mms[22m[31m[39m
+[31m     → Unable to find an accessible element with the role "dialog"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Upcoming Events":
+  [36m<h1[31m
+    [33mclass[31m=[32m"text-2xl font-bold text-slate-900"[31m
+  [36m/>[31m
+
+  Name "Open Show":
+  [36m<h3[31m
+    [33mclass[31m=[32m"mt-3 text-lg font-bold text-slate-900"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[31m
+    [33mclass[31m=[32m"mt-1 text-sm text-slate-500"[31m
+  [36m/>[31m
+
+  Name "":
+  [36m<p[31m
+    [33mclass[31m=[32m"flex items-center gap-2"[31m
+  [36m/>[31m
+
+  Name "":
+  [36m<p[31m
+    [33mclass[31m=[32m"flex items-center gap-2"[31m
+  [36m/>[31m
+
+  Name "":
+  [36m<p[31m
+    [33mclass[31m=[32m"flex items-center gap-2"[31m
+  [36m/>[31m
+
+  Name "":
+  [36m<p[31m
+    [33mclass[31m=[32m"text-lg font-bold text-slate-900"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Event Name":
+  [36m<input[31m
+    [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+    [33mid[31m=[32m"search-name"[31m
+    [33mplaceholder[31m=[32m"Search by event name..."[31m
+    [33mtype[31m=[32m"text"[31m
+    [33mvalue[31m=[32m""[31m
+  [36m/>[31m
+
+  Name "Venue":
+  [36m<input[31m
+    [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+    [33mid[31m=[32m"search-venue"[31m
+    [33mplaceholder[31m=[32m"Filter by venue..."[31m
+    [33mtype[31m=[32m"text"[31m
+    [33mvalue[31m=[32m""[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Category":
+  [36m<select[31m
+    [33maria-label[31m=[32m"Category"[31m
+    [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm capitalize focus:border-indigo-500 focus:outline-none"[31m
+    [33mid[31m=[32m"search-category"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  option:
+
+  Name "All Categories":
+  [36m<option[31m
+    [33mvalue[31m=[32m""[31m
+  [36m/>[31m
+
+  Name "concert":
+  [36m<option[31m
+    [33mvalue[31m=[32m"concert"[31m
+  [36m/>[31m
+
+  Name "conference":
+  [36m<option[31m
+    [33mvalue[31m=[32m"conference"[31m
+  [36m/>[31m
+
+  Name "sports":
+  [36m<option[31m
+    [33mvalue[31m=[32m"sports"[31m
+  [36m/>[31m
+
+  Name "theatre":
+  [36m<option[31m
+    [33mvalue[31m=[32m"theatre"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "Min Price ($)":
+  [36m<input[31m
+    [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+    [33mid[31m=[32m"min-price"[31m
+    [33mmin[31m=[32m"0"[31m
+    [33mplaceholder[31m=[32m"0"[31m
+    [33mtype[31m=[32m"number"[31m
+    [33mvalue[31m=[32m""[31m
+  [36m/>[31m
+
+  Name "Max Price ($)":
+  [36m<input[31m
+    [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+    [33mid[31m=[32m"max-price"[31m
+    [33mmin[31m=[32m"0"[31m
+    [33mplaceholder[31m=[32m"500"[31m
+    [33mtype[31m=[32m"number"[31m
+    [33mvalue[31m=[32m""[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  button:
+
+  Name "Search":
+  [36m<button[31m
+    [33mclass[31m=[32m"inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"[31m
+    [33mtype[31m=[32m"submit"[31m
+  [36m/>[31m
+
+  Name "Reset":
+  [36m<button[31m
+    [33mclass[31m=[32m"inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"[31m
+    [33mtype[31m=[32m"button"[31m
+  [36m/>[31m
+
+  Name "Book":
+  [36m<button[31m
+    [33mclass[31m=[32m"rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"[31m
+    [33mtype[31m=[32m"button"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[31m
+    [33mclass[31m=[32m"flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<div[31m
+      [33mclass[31m=[32m"space-y-6"[31m
+    [36m>[31m
+      [36m<div>[31m
+        [36m<h1[31m
+          [33mclass[31m=[32m"text-2xl font-bold text-slate-900"[31m
+        [36m>[31m
+          [0mUpcoming Events[0m
+        [36m</h1>[31m
+        [36m<p[31m
+          [33mclass[31m=[32m"mt-1 text-sm text-slate-500"[31m
+        [36m>[31m
+          [0mDiscover concerts, conferences, sports, and theatre near you.[0m
+        [36m</p>[31m
+      [36m</div>[31m
+      [36m<form[31m
+        [33mclass[31m=[32m"rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"[31m
+      [36m>[31m
+        [36m<div[31m
+          [33mclass[31m=[32m"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"[31m
+        [36m>[31m
+          [36m<div>[31m
+            [36m<label[31m
+              [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+              [33mfor[31m=[32m"search-name"[31m
+            [36m>[31m
+              [0mEvent Name[0m
+            [36m</label>[31m
+            [36m<input[31m
+              [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+              [33mid[31m=[32m"search-name"[31m
+              [33mplaceholder[31m=[32m"Search by event name..."[31m
+              [33mtype[31m=[32m"text"[31m
+              [33mvalue[31m=[32m""[31m
+            [36m/>[31m
+          [36m</div>[31m
+          [36m<div>[31m
+            [36m<label[31m
+              [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+              [33mfor[31m=[32m"search-venue"[31m
+            [36m>[31m
+              [0mVenue[0m
+            [36m</label>[31m
+            [36m<input[31m
+              [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+              [33mid[31m=[32m"search-venue"[31m
+              [33mplaceholder[31m=[32m"Filter by venue..."[31m
+              [33mtype[31m=[32m"text"[31m
+              [33mvalue[31m=[32m""[31m
+            [36m/>[31m
+          [36m</div>[31m
+          [36m<div>[31m
+            [36m<label[31m
+              [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+              [33mfor[31m=[32m"search-category"[31m
+            [36m>[31m
+              [0mCategory[0m
+            [36m</label>[31m
+            [36m<select[31m
+              [33maria-label[31m=[32m"Category"[31m
+              [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm capitalize focus:border-indigo-500 focus:outline-none"[31m
+              [33mid[31m=[32m"search-category"[31m
+            [36m>[31m
+              [36m<option[31m
+                [33mvalue[31m=[32m""[31m
+              [36m>[31m
+                [0mAll Categories[0m
+              [36m</option>[31m
+              [36m<option[31m
+                [33mvalue[31m=[32m"concert"[31m
+              [36m>[31m
+                [0mconcert[0m
+              [36m</option>[31m
+              [36m<option[31m
+                [33mvalue[31m=[32m"conference"[31m
+              [36m>[31m
+                [0mconference[0m
+              [36m</option>[31m
+              [36m<option[31m
+                [33mvalue[31m=[32m"sports"[31m
+              [36m>[31m
+                [0msports[0m
+              [36m</option>[31m
+              [36m<option[31m
+                [33mvalue[31m=[32m"theatre"[31m
+              [36m>[31m
+                [0mtheatre[0m
+              [36m</option>[31m
+            [36m</select>[31m
+          [36m</div>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"grid grid-cols-2 gap-2"[31m
+          [36m>[31m
+            [36m<div>[31m
+              [36m<label[31m
+                [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+                [33mfor[31m=[32m"min-price"[31m
+              [36m>[31m
+                [0mMin Price ($)[0m
+              [36m</label>[31m
+              [36m<input[31m
+                [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+                [33mid[31m=[32m"min-price"[31m
+                [33mmin[31m=[32m"0"[31m
+                [33mplaceholder[31m=[32m"0"[31m
+                [33mtype[31m=[32m"number"[31m
+                [33mvalue[31m=[32m""[31m
+              [36m/>[31m
+            [36m</div>[31m
+            [36m<div>[31m
+              [36m<label[31m
+                [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+                [33mfor[31m=[32m"max-price"[31m
+              [36m>[31m
+                [0mMax Price ($)[0m
+              [36m</label>[31m
+              [36m<input[31m
+                [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+                [33mid[31m=[32m"max-price"[31m
+                [33mmin[31m=[32m"0"[31m
+                [33mplaceholder[31m=[32m"500"[31m
+                [33mtype[31m=[32m"number"[31m
+                [33mvalue[31m=[32m""[31m
+              [36m/>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+          [36m<div>[31m
+            [36m<label[31m
+              [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+              [33mfor[31m=[32m"start-date"[31m
+            [36m>[31m
+              [0mFrom Date[0m
+            [36m</label>[31m
+            [36m<input[31m
+              [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+              [33mid[31m=[32m"start-date"[31m
+              [33mtype[31m=[32m"date"[31m
+              [33mvalue[31m=[32m""[31m
+            [36m/>[31m
+          [36m</div>[31m
+          [36m<div>[31m
+            [36m<label[31m
+              [33mclass[31m=[32m"block text-xs font-medium text-slate-600"[31m
+              [33mfor[31m=[32m"end-date"[31m
+            [36m>[31m
+              [0mTo Date[0m
+            [36m</label>[31m
+            [36m<input[31m
+              [33mclass[31m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"[31m
+              [33mid[31m=[32m"end-date"[31m
+              [33mtype[31m=[32m"date"[31m
+              [33mvalue[31m=[32m""[31m
+            [36m/>[31m
+          [36m</div>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"flex items-end gap-2 sm:col-span-2"[31m
+          [36m>[31m
+            [36m<button[31m
+              [33mclass[31m=[32m"inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"[31m
+              [33mtype[31m=[32m"submit"[31m
+            [36m>[31m
+              [36m<svg[31m
+                [33mclass[31m=[32m"lucide lucide-search h-4 w-4"[31m
+                [33mfill[31m=[32m"none"[31m
+                [33mheight[31m=[32m"24"[31m
+                [33mstroke[31m=[32m"currentColor"[31m
+                [33mstroke-linecap[31m=[32m"round"[31m
+                [33mstroke-linejoin[31m=[32m"round"[31m
+                [33mstroke-width[31m=[32m"2"[31m
+                [33mviewBox[31m=[32m"0 0 24 24"[31m
+                [33mwidth[31m=[32m"24"[31m
+                [33mxmlns[31m=[32m"http://www.w3.org/2000/svg"[31m
+              [36m>[31m
+                [36m<circle[31m
+                  [33mcx[31m=[32m"11"[31m
+                  [33mcy[31m=[32m"11"[31m
+                  [33mr[31m=[32m"8"[31m
+                [36m/>[31m
+                [36m<path[31m
+                  [33md[31m=[32m"m21 21-4.3-4.3"[31m
+                [36m/>[31m
+              [36m</svg>[31m
+              [36m<span>[31m
+                [0mSearch[0m
+              [36m</span>[31m
+            [36m</button>[31m
+            [36m<button[31m
+              [33mclass[31m=[32m"inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"[31m
+              [33mtype[31m=[32m"button"[31m
+            [36m>[31m
+              [36m<svg[31m
+                [33mclass[31m=[32m"lucide lucide-rotate-ccw h-4 w-4"[31m
+                [33mfill[31m=[32m"none"[31m
+                [33mheight[31m=[32m"24"[31m
+                [33mstroke[31m=[32m"currentColor"[31m
+                [33mstroke-linecap[31m=[32m"round"[31m
+                [33mstroke-linejoin[31m=[32m"round"[31m
+                [33mstroke-width[31m=[32m"2"[31m
+                [33mviewBox[31m=[32m"0 0 24 24"[31m
+                [33mwidth[31m=[32m"24"[31m
+                [33mxmlns[31m=[32m"http://www.w3.org/2000/svg"[31m
+              [36m>[31m
+                [36m<path[31m
+                  [33md[31m=[32m"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"[31m
+                [36m/>[31m
+                [36m<path[31m
+                  [33md[31m=[32m"M3 3v5h5"[31m
+                [36m/>[31m
+              [36m</svg>[31m
+              [36m<span>[31m
+                [0mReset[0m
+              [36m</span>[31m
+            [36m</button>[31m
+          [36m</div>[31m
+        [36m</div>[31m
+      [36m</form>[31m
+      [36m<div[31m
+        [33mclass[31m=[32m"grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"[31m
+      [36m>[31m
+        [36m<article[31m
+          [33mclass[31m=[32m"flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"[31m
+        [36m>[31m
+          [36m<div>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"flex items-start justify-between gap-2"[31m
+            [36m>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize bg-indigo-100 text-indigo-800"[31m
+              [36m>[31m
+                [0msports[0m
+              [36m</span>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"font-mono text-xs text-slate-400"[31m
+              [36m>[31m
+                [0mOPEN-01[0m
+              [36m</span>[31m
+            [36m</div>[31m
+            [36m<h3[31m
+              [33mclass[31m=[32m"mt-3 text-lg font-bold text-slate-900"[31m
+            [36m>[31m
+              [0mOpen Show[0m
+            [36m</h3>[31m
+            [36m<div[31m
+              [33mclass[31m=[32m"mt-3 space-y-1.5 text-sm text-slate-600"[31m
+            [36m>[31m
+              [36m<p[31m
+                [33mclass[31m=[32m"flex items-center gap-2"[31m
+              [36m>[31m
+                [36m<svg[31m
+                  [33mclass[31m=[32m"lucide lucide-map-pin h-4 w-4 shrink-0 text-slate-400"[31m
+                  [33mfill[31m=[32m"none"[31m
+                  [33mheight[31m=[32m"24"[31m
+                  [33mstroke[31m=[32m"currentColor"[31m
+                  [33mstroke-linecap[31m=[32m"round"[31m
+                  [33mstroke-linejoin[31m=[32m"round"[31m
+                  [33mstroke-width[31m=[32m"2"[31m
+                  [33mviewBox[31m=[32m"0 0 24 24"[31m
+                  [33mwidth[31m=[32m"24"[31m
+                  [33mxmlns[31m=[32m"http://www.w3.org/2000/svg"[31m
+                [36m>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"[31m
+                  [36m/>[31m
+                  [36m<circle[31m
+                    [33mcx[31m=[32m"12"[31m
+                    [33mcy[31m=[32m"10"[31m
+                    [33mr[31m=[32m"3"[31m
+                  [36m/>[31m
+                [36m</svg>[31m
+                [36m<span>[31m
+                  [0mHall C[0m
+                [36m</span>[31m
+              [36m</p>[31m
+              [36m<p[31m
+                [33mclass[31m=[32m"flex items-center gap-2"[31m
+              [36m>[31m
+                [36m<svg[31m
+                  [33mclass[31m=[32m"lucide lucide-calendar h-4 w-4 shrink-0 text-slate-400"[31m
+                  [33mfill[31m=[32m"none"[31m
+                  [33mheight[31m=[32m"24"[31m
+                  [33mstroke[31m=[32m"currentColor"[31m
+                  [33mstroke-linecap[31m=[32m"round"[31m
+                  [33mstroke-linejoin[31m=[32m"round"[31m
+                  [33mstroke-width[31m=[32m"2"[31m
+                  [33mviewBox[31m=[32m"0 0 24 24"[31m
+                  [33mwidth[31m=[32m"24"[31m
+                  [33mxmlns[31m=[32m"http://www.w3.org/2000/svg"[31m
+                [36m>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M8 2v4"[31m
+                  [36m/>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M16 2v4"[31m
+                  [36m/>[31m
+                  [36m<rect[31m
+                    [33mheight[31m=[32m"18"[31m
+                    [33mrx[31m=[32m"2"[31m
+                    [33mwidth[31m=[32m"18"[31m
+                    [33mx[31m=[32m"3"[31m
+                    [33my[31m=[32m"4"[31m
+                  [36m/>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M3 10h18"[31m
+                  [36m/>[31m
+                [36m</svg>[31m
+                [36m<span>[31m
+                  [0m13/12/2026, 11:27:39 am[0m
+                [36m</span>[31m
+              [36m</p>[31m
+              [36m<p[31m
+                [33mclass[31m=[32m"flex items-center gap-2"[31m
+              [36m>[31m
+                [36m<svg[31m
+                  [33mclass[31m=[32m"lucide lucide-ticket h-4 w-4 shrink-0 text-slate-400"[31m
+                  [33mfill[31m=[32m"none"[31m
+                  [33mheight[31m=[32m"24"[31m
+                  [33mstroke[31m=[32m"currentColor"[31m
+                  [33mstroke-linecap[31m=[32m"round"[31m
+                  [33mstroke-linejoin[31m=[32m"round"[31m
+                  [33mstroke-width[31m=[32m"2"[31m
+                  [33mviewBox[31m=[32m"0 0 24 24"[31m
+                  [33mwidth[31m=[32m"24"[31m
+                  [33mxmlns[31m=[32m"http://www.w3.org/2000/svg"[31m
+                [36m>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"[31m
+                  [36m/>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M13 5v2"[31m
+                  [36m/>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M13 17v2"[31m
+                  [36m/>[31m
+                  [36m<path[31m
+                    [33md[31m=[32m"M13 11v2"[31m
+                  [36m/>[31m
+                [36m</svg>[31m
+                [36m<span>[31m
+                  [0m5 seats left[0m
+                [36m</span>[31m
+              [36m</p>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"mt-5 flex items-center justify-between border-t border-slate-100 pt-4"[31m
+          [36m>[31m
+            [36m<div>[31m
+              [36m<span[31m
+                [33mclass[31m=[32m"text-xs text-slate-500"[31m
+              [36m>[31m
+                [0mPrice[0m
+              [36m</span>[31m
+              [36m<p[31m
+                [33mclass[31m=[32m"text-lg font-bold text-slate-900"[31m
+              [36m>[31m
+                [0m$[0m
+                [0m40.00[0m
+              [36m</p>[31m
+            [36m</div>[31m
+            [36m<button[31m
+              [33mclass[31m=[32m"rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"[31m
+              [33mtype[31m=[32m"button"[31m
+            [36m>[31m
+              [0mBook[0m
+            [36m</button>[31m
+          [36m</div>[31m
+        [36m</article>[31m
+      [36m</div>[31m
+    [36m</div>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [32m✓[39m tests/events.dashboard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 496[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsDashboardPage (WI-011)[2m > [22mcalls /api/events/search with filter query params when searching [33m365[2mms[22m[39m
+
+node.exe : [31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+At C:\Users\praty\AppData\Roaming\npm\npm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m⎯⎯⎯⎯⎯⎯⎯[1...22m⎯⎯⎯⎯⎯⎯⎯[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[31m[1m[7m FAIL [27m[22m[39m tests/events.booking.test.tsx[2m > [22mTicket Booking Flow (WI-012)[2m > 
+[22mopens booking modal, validates quantity, and submits POST /api/events/:id/book
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an accessible element with the role "dialog"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Upcoming Events":
+  [36m<h1[39m
+    [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+  [36m/>[39m
+
+  Name "Open Show":
+  [36m<h3[39m
+    [33mclass[39m=[32m"mt-3 text-lg font-bold text-slate-900"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mt-1 text-sm text-slate-500"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"flex items-center gap-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"flex items-center gap-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"flex items-center gap-2"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-lg font-bold text-slate-900"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Event Name":
+  [36m<input[39m
+    [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 
+focus:outline-none"[39m
+    [33mid[39m=[32m"search-name"[39m
+    [33mplaceholder[39m=[32m"Search by event name..."[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Venue":
+  [36m<input[39m
+    [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 
+focus:outline-none"[39m
+    [33mid[39m=[32m"search-venue"[39m
+    [33mplaceholder[39m=[32m"Filter by venue..."[39m
+    [33mtype[39m=[32m"text"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Category":
+  [36m<select[39m
+    [33maria-label[39m=[32m"Category"[39m
+    [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm capitalize 
+focus:border-indigo-500 focus:outline-none"[39m
+    [33mid[39m=[32m"search-category"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "All Categories":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "concert":
+  [36m<option[39m
+    [33mvalue[39m=[32m"concert"[39m
+  [36m/>[39m
+
+  Name "conference":
+  [36m<option[39m
+    [33mvalue[39m=[32m"conference"[39m
+  [36m/>[39m
+
+  Name "sports":
+  [36m<option[39m
+    [33mvalue[39m=[32m"sports"[39m
+  [36m/>[39m
+
+  Name "theatre":
+  [36m<option[39m
+    [33mvalue[39m=[32m"theatre"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "Min Price ($)":
+  [36m<input[39m
+    [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 
+focus:outline-none"[39m
+    [33mid[39m=[32m"min-price"[39m
+    [33mmin[39m=[32m"0"[39m
+    [33mplaceholder[39m=[32m"0"[39m
+    [33mtype[39m=[32m"number"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Max Price ($)":
+  [36m<input[39m
+    [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 
+focus:outline-none"[39m
+    [33mid[39m=[32m"max-price"[39m
+    [33mmin[39m=[32m"0"[39m
+    [33mplaceholder[39m=[32m"500"[39m
+    [33mtype[39m=[32m"number"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Search":
+  [36m<button[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold 
+text-white hover:bg-indigo-700"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Reset":
+  [36m<button[39m
+    [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm 
+font-medium text-slate-700 hover:bg-slate-100"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Book":
+  [36m<button[39m
+    [33mclass[39m=[32m"rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition 
+hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm 
+transition hover:shadow-md"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-6"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+        [36m>[39m
+          [0mUpcoming Events[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mt-1 text-sm text-slate-500"[39m
+        [36m>[39m
+          [0mDiscover concerts, conferences, sports, and theatre near you.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+              [33mfor[39m=[32m"search-name"[39m
+            [36m>[39m
+              [0mEvent Name[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm 
+focus:border-indigo-500 focus:outline-none"[39m
+              [33mid[39m=[32m"search-name"[39m
+              [33mplaceholder[39m=[32m"Search by event name..."[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+              [33mfor[39m=[32m"search-venue"[39m
+            [36m>[39m
+              [0mVenue[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm 
+focus:border-indigo-500 focus:outline-none"[39m
+              [33mid[39m=[32m"search-venue"[39m
+              [33mplaceholder[39m=[32m"Filter by venue..."[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+              [33mfor[39m=[32m"search-category"[39m
+            [36m>[39m
+              [0mCategory[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33maria-label[39m=[32m"Category"[39m
+              [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm 
+capitalize focus:border-indigo-500 focus:outline-none"[39m
+              [33mid[39m=[32m"search-category"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0mAll Categories[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"concert"[39m
+              [36m>[39m
+                [0mconcert[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"conference"[39m
+              [36m>[39m
+                [0mconference[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"sports"[39m
+              [36m>[39m
+                [0msports[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"theatre"[39m
+              [36m>[39m
+                [0mtheatre[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-2 gap-2"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+                [33mfor[39m=[32m"min-price"[39m
+              [36m>[39m
+                [0mMin Price ($)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm 
+focus:border-indigo-500 focus:outline-none"[39m
+                [33mid[39m=[32m"min-price"[39m
+                [33mmin[39m=[32m"0"[39m
+                [33mplaceholder[39m=[32m"0"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+                [33mfor[39m=[32m"max-price"[39m
+              [36m>[39m
+                [0mMax Price ($)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm 
+focus:border-indigo-500 focus:outline-none"[39m
+                [33mid[39m=[32m"max-price"[39m
+                [33mmin[39m=[32m"0"[39m
+                [33mplaceholder[39m=[32m"500"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+              [33mfor[39m=[32m"start-date"[39m
+            [36m>[39m
+              [0mFrom Date[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm 
+focus:border-indigo-500 focus:outline-none"[39m
+              [33mid[39m=[32m"start-date"[39m
+              [33mtype[39m=[32m"date"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"block text-xs font-medium text-slate-600"[39m
+              [33mfor[39m=[32m"end-date"[39m
+            [36m>[39m
+              [0mTo Date[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm 
+focus:border-indigo-500 focus:outline-none"[39m
+              [33mid[39m=[32m"end-date"[39m
+              [33mtype[39m=[32m"date"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-end gap-2 sm:col-span-2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm 
+font-semibold text-white hover:bg-indigo-700"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-search h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"11"[39m
+                  [33mcy[39m=[32m"11"[39m
+                  [33mr[39m=[32m"8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21 21-4.3-4.3"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span>[39m
+                [0mSearch[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 
+text-sm font-medium text-slate-700 hover:bg-slate-100"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-rotate-ccw h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M3 3v5h5"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span>[39m
+                [0mReset[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</form>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"[39m
+      [36m>[39m
+        [36m<article[39m
+          [33mclass[39m=[32m"flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 
+shadow-sm transition hover:shadow-md"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-start justify-between gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold 
+capitalize bg-indigo-100 text-indigo-800"[39m
+              [36m>[39m
+                [0msports[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"font-mono text-xs text-slate-400"[39m
+              [36m>[39m
+                [0mOPEN-01[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"mt-3 text-lg font-bold text-slate-900"[39m
+            [36m>[39m
+              [0mOpen Show[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-1.5 text-sm text-slate-600"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"flex items-center gap-2"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-map-pin h-4 w-4 shrink-0 text-slate-400"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 
+4 10a8 8 0 0 1 16 0"[39m
+                  [36m/>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"10"[39m
+                    [33mr[39m=[32m"3"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [36m<span>[39m
+                  [0mHall C[0m
+                [36m</span>[39m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"flex items-center gap-2"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-calendar h-4 w-4 shrink-0 text-slate-400"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 2v4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 2v4"[39m
+                  [36m/>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"18"[39m
+                    [33mrx[39m=[32m"2"[39m
+                    [33mwidth[39m=[32m"18"[39m
+                    [33mx[39m=[32m"3"[39m
+                    [33my[39m=[32m"4"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 10h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [36m<span>[39m
+                  [0m13/12/2026, 11:27:39 am[0m
+                [36m</span>[39m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"flex items-center gap-2"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-ticket h-4 w-4 shrink-0 text-slate-400"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 
+0-2-2H4a2 2 0 0 0-2 2Z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M13 5v2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M13 17v2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M13 11v2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [36m<span>[39m
+                  [0m5 seats left[0m
+                [36m</span>[39m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-5 flex items-center justify-between border-t border-slate-100 pt-4"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-xs text-slate-500"[39m
+              [36m>[39m
+                [0mPrice[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-lg font-bold text-slate-900"[39m
+              [36m>[39m
+                [0m$[0m
+                [0m40.00[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition 
+hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mBook[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</article>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m tests/events.booking.test.tsx:[2m152:19[22m[39m
+    [90m150| [39m
+    [90m151| [39m    [35mawait[39m 
+user[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m { name[33m:[39m 
+[36m/^book$/i[39m }))[33m;[39m
+    [90m152| [39m    [34mexpect[39m(screen[33m.[39m[34mgetByRole[39m([32m'dialog'[39m))[33m.[39m[34mtoBeIn
+TheDocument[39m()[33m;[39m
+    [90m   | [39m                  [31m^[39m
+    [90m153| [39m
+    [90m154| [39m    [35mconst[39m qtyInput [33m=[39m screen[33m.[39m[34mgetByLabelText[39m([36m/number of 
+tickets/i[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 11:27:33
+[2m   Duration [22m 6.06s[2m (transform 356ms, setup 1.10s, collect 7.61s, tests 2.41s, environment 5.32s, prepare 4.91s)[22m
+
+

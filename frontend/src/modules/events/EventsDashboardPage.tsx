@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { Alert } from '../../components/ui/Alert';
+import { EventDto } from '../../types';
+import { BookTicketsModal } from './components/BookTicketsModal';
 import { EventCard } from './components/EventCard';
 import { EventSearchBar } from './components/EventSearchBar';
 import { EventSearchFilters, useEvents } from './hooks/useEvents';
 
 export function EventsDashboardPage() {
   const [filters, setFilters] = useState<EventSearchFilters>({});
+  const [selectedEvent, setSelectedEvent] = useState<EventDto | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const { data: events, isLoading, isError, error } = useEvents(filters);
 
   return (
@@ -16,6 +20,8 @@ export function EventsDashboardPage() {
           Discover concerts, conferences, sports, and theatre near you.
         </p>
       </div>
+
+      {successMessage && <Alert variant="success">{successMessage}</Alert>}
 
       <EventSearchBar onSearch={setFilters} />
 
@@ -47,10 +53,23 @@ export function EventsDashboardPage() {
       {!isLoading && !isError && events && events.length > 0 && (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <EventCard
+              key={event.id}
+              event={event}
+              onBookClick={(ev) => {
+                setSuccessMessage(null);
+                setSelectedEvent(ev);
+              }}
+            />
           ))}
         </div>
       )}
+
+      <BookTicketsModal
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        onSuccess={(msg) => setSuccessMessage(msg)}
+      />
     </div>
   );
 }
