@@ -53,7 +53,7 @@ if [[ -n "$(git status --porcelain)" ]]; then
   git commit -m "chore(release): exclude internal planning docs from production release
 
 
-Co-authored-by: Antigravity <antigravity@users.noreply.github.com>"
+Co-authored-by: Gemini <gemini@noreply.google.com>"
 fi
 
 echo "==> Running production validation (typecheck, lint, build)..."
