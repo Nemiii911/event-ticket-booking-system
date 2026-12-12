@@ -1,0 +1,92 @@
+﻿
+> event-ticket-booking-system@1.0.0 test
+> npm run test:backend && npm run test:frontend
+
+
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 11:15:22
+[2m   Duration [22m 613ms[2m (transform 46ms, setup 0ms, collect 342ms, tests 29ms, environment 0ms, prepare 89ms)[22m
+
+
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[90m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 11:15:24
+[2m   Duration [22m 2.12s[2m (transform 36ms, setup 221ms, collect 135ms, tests 19ms, environment 786ms, prepare 95ms)[22m
+
+
+--- LINT ---
+
+> event-ticket-booking-system@1.0.0 lint
+> npm --prefix backend run lint && npm --prefix frontend run lint
+
+
+> event-ticket-booking-backend@1.0.0 lint
+> eslint src tests
+
+
+> event-ticket-booking-frontend@1.0.0 lint
+> eslint src tests
+
+
+--- TYPECHECK ---
+
+> event-ticket-booking-system@1.0.0 typecheck
+> npm --prefix backend run typecheck && npm --prefix frontend run typecheck
+
+
+> event-ticket-booking-backend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> event-ticket-booking-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
+--- BUILD ---
+
+> event-ticket-booking-system@1.0.0 build
+> npm --prefix backend run build && npm --prefix frontend run build
+
+
+> event-ticket-booking-backend@1.0.0 build
+> tsc -p tsconfig.json
+
+
+> event-ticket-booking-frontend@1.0.0 build
+> tsc -b && vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.47 kB[22m[1m[22m[2m │ gzip:  0.32 kB[22m
+[2mdist/[22m[35massets/index-BCVFV_yZ.css  [39m[1m[2m  5.65 kB[22m[1m[22m[2m │ gzip:  1.66 kB[22m
+[2mdist/[22m[36massets/index-C2uymGWy.js   [39m[1m[2m142.86 kB[22m[1m[22m[2m │ gzip: 45.92 kB[22m
+[32m✓ built in 1.16s[39m
+
