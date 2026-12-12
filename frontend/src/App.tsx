@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { AuthProvider } from './hooks/useAuth';
 import { LoginPage } from './modules/auth/LoginPage';
 import { RegisterPage } from './modules/auth/RegisterPage';
+import { EventsDashboardPage } from './modules/events/EventsDashboardPage';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 
 const queryClient = new QueryClient({
@@ -14,14 +15,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-function DashboardPlaceholder() {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="text-lg font-semibold">Upcoming Events</h2>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -38,7 +31,7 @@ export default function App() {
                   path="/"
                   element={
                     <ProtectedRoute>
-                      <DashboardPlaceholder />
+                      <EventsDashboardPage />
                     </ProtectedRoute>
                   }
                 />
