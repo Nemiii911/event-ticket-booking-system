@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { getDatabaseStatus } from './config/database.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { createBookingRouter } from './modules/bookings/booking.routes.js';
 import { createEventRouter } from './modules/events/event.routes.js';
 import { AppError } from './shared/errors/AppError.js';
 
@@ -27,6 +28,7 @@ export function createApp(): Express {
 
   app.use('/api/auth', createAuthRouter());
   app.use('/api/events', createEventRouter());
+  app.use('/api/bookings', createBookingRouter());
 
   app.use((req: Request) => {
     throw AppError.notFound(`Route ${req.method} ${req.originalUrl} not found`);

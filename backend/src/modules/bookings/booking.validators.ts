@@ -8,3 +8,7 @@ export const bookTicketsSchema = z.object({
 });
 
 export type BookTicketsDto = z.infer<typeof bookTicketsSchema>;
+
+export const bookingIdParamSchema = z.object({
+  id: z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid booking ID format'),
+});

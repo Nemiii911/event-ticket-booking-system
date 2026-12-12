@@ -1,0 +1,87 @@
+﻿
+> event-ticket-booking-backend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/integration/bookings.book.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 833[2mms[22m[39m
+ [32m✓[39m tests/integration/bookings.cancel.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 879[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /api/bookings/me & POST /api/bookings/:id/cancel (WI-009)[2m > [22mGET /api/bookings/me returns only the logged-in user bookings with event details [33m371[2mms[22m[39m
+ [32m✓[39m tests/integration/events.search.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 364[2mms[22m[39m
+ [32m✓[39m tests/integration/events.manage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 726[2mms[22m[39m
+ [32m✓[39m tests/integration/events.create.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 570[2mms[22m[39m
+ [32m✓[39m tests/unit/auth.middleware.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.register.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 309[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.login.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 487[2mms[22m[39m
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 59[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 11:24:28
+[2m   Duration [22m 14.79s[2m (transform 198ms, setup 0ms, collect 7.63s, tests 4.27s, environment 3ms, prepare 937ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   94.96 |    86.88 |   98.73 |   94.96 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  app.ts           |     100 |      100 |     100 |     100 |                   
+ src/config        |   94.28 |    88.88 |     100 |   94.28 |                   
+  database.ts      |   86.66 |    83.33 |     100 |   86.66 | 8-9               
+  env.ts           |     100 |      100 |     100 |     100 |                   
+ src/middleware    |   75.67 |    81.48 |     100 |   75.67 |                   
+  ...middleware.ts |   86.04 |    83.33 |     100 |   86.04 | 21-23,47-49       
+  errorHandler.ts  |   59.61 |     62.5 |     100 |   59.61 | 43-65             
+  ...ateRequest.ts |     100 |      100 |     100 |     100 |                   
+ src/modules/auth  |   98.81 |       96 |   91.66 |   98.81 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  auth.routes.ts   |     100 |      100 |     100 |     100 |                   
+  auth.service.ts  |     100 |      100 |     100 |     100 |                   
+  ...validators.ts |     100 |      100 |     100 |     100 |                   
+  user.model.ts    |     100 |      100 |     100 |     100 |                   
+  ...repository.ts |      92 |       75 |   66.66 |      92 | 30-31             
+ ...dules/bookings |   95.11 |    80.48 |     100 |   95.11 |                   
+  ...controller.ts |   95.74 |       90 |     100 |   95.74 | 35-36             
+  booking.model.ts |     100 |      100 |     100 |     100 |                   
+  ...repository.ts |     100 |      100 |     100 |     100 |                   
+  ...ing.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ng.service.ts |   90.26 |    73.07 |     100 |   90.26 | ...43-144,158-159 
+  ...validators.ts |     100 |      100 |     100 |     100 |                   
+ ...modules/events |   97.74 |    86.76 |     100 |   97.74 |                   
+  ...controller.ts |   92.85 |    81.25 |     100 |   92.85 | 38-39,53-54,96-97 
+  event.model.ts   |     100 |      100 |     100 |     100 |                   
+  ...repository.ts |     100 |    81.81 |     100 |     100 | 74-75,80-81       
+  event.routes.ts  |     100 |      100 |     100 |     100 |                   
+  event.service.ts |   94.02 |     87.5 |     100 |   94.02 | 84-85,105-106     
+  ...validators.ts |     100 |      100 |     100 |     100 |                   
+ src/shared/errors |     100 |      100 |     100 |     100 |                   
+  AppError.ts      |     100 |      100 |     100 |     100 |                   
+ src/shared/utils  |     100 |      100 |     100 |     100 |                   
+  jwt.ts           |     100 |      100 |     100 |     100 |                   
+ src/types         |       0 |      100 |     100 |       0 |                   
+  express.d.ts     |       0 |      100 |     100 |       0 | 17                
+-------------------|---------|----------|---------|---------|-------------------
+
+--- LINT (0) ---
+
+> event-ticket-booking-backend@1.0.0 lint
+> eslint src tests
+
+
+C:\Users\praty\Downloads\Event-Ticket-Booking-System\backend\src\types\express.d.ts
+  4:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-namespace')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+
+--- TYPECHECK (0) ---
+
+> event-ticket-booking-backend@1.0.0 typecheck
+> tsc --noEmit
+
+
