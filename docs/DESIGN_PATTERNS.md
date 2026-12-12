@@ -25,7 +25,7 @@ All patterns are selected pragmatically from [Refactoring.Guru](https://refactor
 - **Problem Solved:** `GET /api/events/search` supports 5 optional filter dimensions (`name`, `venue`, `category`, date range, price range) that can be combined arbitrarily.
 - **Why Selected:** Mapping each filter criterion to an isolated predicate builder avoids tangled `if/else` chains in `EventRepository` and makes adding/testing criteria uniform.
 - **Modules Used:** `events`.
-- **Implementation Location:** `backend/src/modules/events/event.query-builder.ts` (or helper in `event.repository.ts`).
+- **Implementation Location:** `backend/src/modules/events/event.query-builder.ts` (`buildEventSearchFilter`).
 - **Alternatives Considered:** Monolithic conditional block building a raw Mongo filter object.
 - **Trade-offs:** Minimal overhead; cleanly testable per filter criterion.
 
