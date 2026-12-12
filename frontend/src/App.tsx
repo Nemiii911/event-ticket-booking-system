@@ -5,7 +5,9 @@ import { AuthProvider } from './hooks/useAuth';
 import { LoginPage } from './modules/auth/LoginPage';
 import { RegisterPage } from './modules/auth/RegisterPage';
 import { MyBookingsPage } from './modules/bookings/MyBookingsPage';
+import { AdminDashboardPage } from './modules/events/AdminDashboardPage';
 import { EventsDashboardPage } from './modules/events/EventsDashboardPage';
+import { AdminRoute } from './routes/AdminRoute';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 
 const queryClient = new QueryClient({
@@ -42,6 +44,14 @@ export default function App() {
                     <ProtectedRoute>
                       <MyBookingsPage />
                     </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin"
+                  element={
+                    <AdminRoute>
+                      <AdminDashboardPage />
+                    </AdminRoute>
                   }
                 />
                 <Route path="*" element={<Navigate to="/" replace />} />
