@@ -1,5 +1,5 @@
-import { FilterQuery } from 'mongoose';
 import { EventDocument, EventModel } from './event.model.js';
+import { buildEventSearchFilter } from './event.query-builder.js';
 import { SearchEventsDto, UpdateEventDto } from './event.validators.js';
 
 export interface CreateEventRecord {
@@ -30,10 +30,6 @@ export interface IEventRepository {
   releaseSeats(id: string, tickets: number): Promise<EventDocument | null>;
 }
 
-function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 export class EventRepository implements IEventRepository {
   async findByCode(eventCode: string): Promise<EventDocument | null> {
     return EventModel.findOne({ eventCode: eventCode.trim().toUpperCase() }).exec();
@@ -58,30 +54,7 @@ export class EventRepository implements IEventRepository {
   }
 
   async search(criteria: SearchEventsDto): Promise<EventDocument[]> {
-    const filter: FilterQuery<EventDocument> = {};
-
-    if (criteria.name) {
-      filter.name = { $regex: escapeRegex(criteria.name), $options: 'i' };
-    }
-    if (criteria.venue) {
-      filter.venue = { $regex: escapeRegex(criteria.venue), $options: 'i' };
-    }
-    if (criteria.category) {
-      filter.category = criteria.category;
-    }
-    if (criteria.startDate || criteria.endDate) {
-      filter.dateTime = {
-        ...(criteria.startDate ? { $gte: criteria.startDate } : {}),
-        ...(criteria.endDate ? { $lte: criteria.endDate } : {}),
-      };
-    }
-    if (criteria.minPrice !== undefined || criteria.maxPrice !== undefined) {
-      filter.ticketPrice = {
-        ...(criteria.minPrice !== undefined ? { $gte: criteria.minPrice } : {}),
-        ...(criteria.maxPrice !== undefined ? { $lte: criteria.maxPrice } : {}),
-      };
-    }
-
+    const filter = buildEventSearchFilter(criteria);
     return EventModel.find(filter).sort({ dateTime: 1 }).exec();
   }
 
