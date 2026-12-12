@@ -1,0 +1,119 @@
+﻿
+> event-ticket-booking-system@1.0.0 test
+> npm run test:backend && npm run test:frontend
+
+
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [32m✓[39m tests/integration/bookings.book.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 819[2mms[22m[39m
+ [32m✓[39m tests/integration/bookings.cancel.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 857[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /api/bookings/me & POST /api/bookings/:id/cancel (WI-009)[2m > [22mGET /api/bookings/me returns only the logged-in user bookings with event details [33m346[2mms[22m[39m
+ [32m✓[39m tests/integration/events.search.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 350[2mms[22m[39m
+ [32m✓[39m tests/integration/events.manage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 701[2mms[22m[39m
+ [32m✓[39m tests/integration/events.create.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 564[2mms[22m[39m
+ [32m✓[39m tests/unit/auth.middleware.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.register.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 280[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.login.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 495[2mms[22m[39m
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 11:35:54
+[2m   Duration [22m 14.39s[2m (transform 405ms, setup 0ms, collect 8.01s, tests 4.16s, environment 1ms, prepare 820ms)[22m
+
+
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[90m 61[2mms[22m[39m
+ [32m✓[39m tests/auth.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1287[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mLoginPage validates inputs and logs in via API [33m641[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mRegisterPage validates inputs and registers via API [33m608[2mms[22m[39m
+ [32m✓[39m tests/bookings.my.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[90m 244[2mms[22m[39m
+ [32m✓[39m tests/events.dashboard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 426[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsDashboardPage (WI-011)[2m > [22mcalls /api/events/search with filter query params when searching [33m332[2mms[22m[39m
+ [32m✓[39m tests/events.booking.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+ [32m✓[39m tests/events.admin.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1882[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminDashboardPage (WI-014)[2m > [22mcreates a new event via POST /api/events [33m1570[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminDashboardPage (WI-014)[2m > [22madds seats and deletes an event [33m310[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 11:36:09
+[2m   Duration [22m 5.85s[2m (transform 458ms, setup 1.51s, collect 8.86s, tests 4.31s, environment 7.04s, prepare 3.32s)[22m
+
+
+--- LINT (0) ---
+
+> event-ticket-booking-system@1.0.0 lint
+> npm --prefix backend run lint && npm --prefix frontend run lint
+
+
+> event-ticket-booking-backend@1.0.0 lint
+> eslint src tests
+
+
+C:\Users\praty\Downloads\Event-Ticket-Booking-System\backend\src\types\express.d.ts
+  4:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-namespace')
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+
+> event-ticket-booking-frontend@1.0.0 lint
+> eslint src tests
+
+
+--- TYPECHECK (0) ---
+
+> event-ticket-booking-system@1.0.0 typecheck
+> npm --prefix backend run typecheck && npm --prefix frontend run typecheck
+
+
+> event-ticket-booking-backend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> event-ticket-booking-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
+--- BUILD (0) ---
+
+> event-ticket-booking-system@1.0.0 build
+> npm --prefix backend run build && npm --prefix frontend run build
+
+
+> event-ticket-booking-backend@1.0.0 build
+> tsc -p tsconfig.json
+
+
+> event-ticket-booking-frontend@1.0.0 build
+> tsc -b && vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 1672 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:   0.33 kB[22m
+[2mdist/[22m[35massets/index-DF7pAb1O.css  [39m[1m[2m 16.56 kB[22m[1m[22m[2m │ gzip:   3.70 kB[22m
+[2mdist/[22m[36massets/index-BCX2x4qh.js   [39m[1m[2m357.55 kB[22m[1m[22m[2m │ gzip: 106.87 kB[22m
+[32m✓ built in 2.64s[39m
+
