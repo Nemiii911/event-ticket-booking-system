@@ -1,0 +1,114 @@
+﻿
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [32m✓[39m tests/integration/bookings.book.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 900[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/events/:id/book (WI-008)[2m > [22mbooks tickets, decrements seatsAvailable, and records historical totalPrice (FR-012, BR-004) [33m323[2mms[22m[39m
+ [31m❯[39m tests/integration/bookings.cancel.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 850[2mms[22m[39m
+[31m   [31m×[31m GET /api/bookings/me & POST /api/bookings/:id/cancel (WI-009)[2m > [22mGET /api/bookings/me returns only the logged-in user bookings with event details[33m 347[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m GET /api/bookings/me & POST /api/bookings/:id/cancel (WI-009)[2m > [22mallows owner to cancel before event starts, restores seats, and blocks double-cancel (BR-005, BR-006)[90m 206[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m GET /api/bookings/me & POST /api/bookings/:id/cancel (WI-009)[2m > [22mrejects cancellation by another user (403) and after event has started (400)[90m 265[2mms[22m[31m[39m
+[31m     → expected 404 to be 403 // Object.is equality[39m
+ [32m✓[39m tests/integration/events.search.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 358[2mms[22m[39m
+ [32m✓[39m tests/integration/events.manage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 737[2mms[22m[39m
+ [32m✓[39m tests/integration/events.create.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 590[2mms[22m[39m
+ [32m✓[39m tests/unit/auth.middleware.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.register.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 302[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.login.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 516[2mms[22m[39m
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+
+node.exe : [31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+At C:\Users\praty\AppData\Roaming\npm\npm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m⎯⎯⎯⎯⎯⎯⎯[1...22m⎯⎯⎯⎯⎯⎯⎯[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/bookings.cancel.test.ts[2m > [22mGET /api/bookings/me & POST 
+/api/bookings/:id/cancel (WI-009)[2m > [22mGET /api/bookings/me returns only the logged-in user bookings with event 
+details
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/bookings.cancel.test.ts:[2m61:26[22m[39m
+    [90m 59| [39m      [33m.[39m[35mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer 
+[39m[36m${[39muser1Token[36m}[39m[32m`[39m)[33m;[39m
+    [90m 60| [39m
+    [90m 61| [39m    [34mexpect[39m(myRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                         [31m^[39m
+    [90m 62| [39m    
+[34mexpect[39m(myRes[33m.[39mbody[33m.[39mbookings)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m 63| [39m    
+[34mexpect[39m(myRes[33m.[39mbody[33m.[39mbookings[[34m0[39m])[33m.[39m[34mtoEqual[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/bookings.cancel.test.ts[2m > [22mGET /api/bookings/me & POST 
+/api/bookings/:id/cancel (WI-009)[2m > [22mallows owner to cancel before event starts, restores seats, and blocks 
+double-cancel (BR-005, BR-006)
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/bookings.cancel.test.ts:[2m105:30[22m[39m
+    [90m103| [39m      [33m.[39m[35mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer 
+[39m[36m${[39muserToken[36m}[39m[32m`[39m)[33m;[39m
+    [90m104| [39m
+    [90m105| [39m    [34mexpect[39m(cancelRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                             [31m^[39m
+    [90m106| [39m    [34mexpect[39m(cancelRes[33m.[39mbody[33m.[39mbooking[33m.[39mstatus)[33m.[39m[34mtoB
+e[39m([32m'cancelled'[39m)[33m;[39m
+    [90m107| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/bookings.cancel.test.ts[2m > [22mGET /api/bookings/me & POST 
+/api/bookings/:id/cancel (WI-009)[2m > [22mrejects cancellation by another user (403) and after event has started 
+(400)
+[31m[1mAssertionError[22m: expected 404 to be 403 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/bookings.cancel.test.ts:[2m149:33[22m[39m
+    [90m147| [39m      
+[33m.[39m[34mpost[39m([32m`/api/bookings/[39m[36m${[39mbookingId[36m}[39m[32m/cancel`[39m)
+    [90m148| [39m      [33m.[39m[35mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer 
+[39m[36m${[39motherToken[36m}[39m[32m`[39m)[33m;[39m
+    [90m149| [39m    
+[34mexpect[39m(forbiddenRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m403[39m)[33m;[39m
+    [90m   | [39m                                [31m^[39m
+    [90m150| [39m
+    [90m151| [39m    [90m// Simulate event having started[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m32 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 11:23:55
+[2m   Duration [22m 14.39s[2m (transform 213ms, setup 0ms, collect 7.80s, tests 4.34s, environment 1ms, prepare 857ms)[22m
+
+
