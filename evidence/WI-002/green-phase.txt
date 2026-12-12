@@ -1,0 +1,70 @@
+﻿
+> event-ticket-booking-system@1.0.0 test
+> npm run test:backend && npm run test:frontend
+
+
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 76[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 11:16:44
+[2m   Duration [22m 2.00s[2m (transform 63ms, setup 0ms, collect 1.40s, tests 100ms, environment 0ms, prepare 173ms)[22m
+
+
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[90m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 11:16:48
+[2m   Duration [22m 2.11s[2m (transform 40ms, setup 164ms, collect 142ms, tests 20ms, environment 800ms, prepare 693ms)[22m
+
+
+--- LINT ---
+
+> event-ticket-booking-system@1.0.0 lint
+> npm --prefix backend run lint && npm --prefix frontend run lint
+
+
+> event-ticket-booking-backend@1.0.0 lint
+> eslint src tests
+
+
+> event-ticket-booking-frontend@1.0.0 lint
+> eslint src tests
+
+
+--- TYPECHECK ---
+
+> event-ticket-booking-system@1.0.0 typecheck
+> npm --prefix backend run typecheck && npm --prefix frontend run typecheck
+
+
+> event-ticket-booking-backend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> event-ticket-booking-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
