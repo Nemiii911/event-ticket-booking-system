@@ -1,0 +1,131 @@
+﻿
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [32m✓[39m tests/integration/events.search.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+ [31m❯[39m tests/integration/events.manage.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 721[2mms[22m[39m
+[31m   [31m×[31m PUT/DELETE /api/events/:id & POST /api/events/:id/add-seats (WI-007)[2m > [22mallows admin to update an event and enforces unique eventCode (BR-001)[90m 213[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m PUT/DELETE /api/events/:id & POST /api/events/:id/add-seats (WI-007)[2m > [22mallows admin to add seats atomically and rejects invalid seat counts[90m 138[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m PUT/DELETE /api/events/:id & POST /api/events/:id/add-seats (WI-007)[2m > [22mallows admin to delete an event and returns 404 on missing id[90m 136[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m PUT/DELETE /api/events/:id & POST /api/events/:id/add-seats (WI-007)[2m > [22mrejects non-admin users with 403 Forbidden on update, delete, and add-seats[90m 200[2mms[22m[31m[39m
+[31m     → expected 404 to be 403 // Object.is equality[39m
+ [32m✓[39m tests/integration/events.create.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 608[2mms[22m[39m
+ [32m✓[39m tests/unit/auth.middleware.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.register.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.login.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 481[2mms[22m[39m
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+
+node.exe : [31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+At C:\Users\praty\AppData\Roaming\npm\npm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m⎯⎯⎯⎯⎯⎯⎯[1...22m⎯⎯⎯⎯⎯⎯⎯[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/events.manage.test.ts[2m > [22mPUT/DELETE /api/events/:id & 
+POST /api/events/:id/add-seats (WI-007)[2m > [22mallows admin to update an event and enforces unique eventCode 
+(BR-001)
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events.manage.test.ts:[2m58:26[22m[39m
+    [90m 56| [39m      })[33m;[39m
+    [90m 57| [39m
+    [90m 58| [39m    [34mexpect[39m(okRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                         [31m^[39m
+    [90m 59| [39m    
+[34mexpect[39m(okRes[33m.[39mbody[33m.[39mevent[33m.[39mname)[33m.[39m[34mtoBe[39m([32m'Updated Event 
+Name'[39m)[33m;[39m
+    [90m 60| [39m    [34mexpect[39m(okRes[33m.[39mbody[33m.[39mevent[33m.[39mticketPrice)[33m.[39m[34mtoBe
+[39m([34m120[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/events.manage.test.ts[2m > [22mPUT/DELETE /api/events/:id & 
+POST /api/events/:id/add-seats (WI-007)[2m > [22mallows admin to add seats atomically and rejects invalid seat counts
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events.manage.test.ts:[2m80:24[22m[39m
+    [90m 78| [39m      [33m.[39m[34msend[39m({ seats[33m:[39m [34m50[39m })[33m;[39m
+    [90m 79| [39m
+    [90m 80| [39m    [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                       [31m^[39m
+    [90m 81| [39m    [34mexpect[39m(res[33m.[39mbody[33m.[39mevent[33m.[39mseatsAvailable)[33m.[39m[34mtoB
+e[39m([34m100[39m)[33m;[39m
+    [90m 82| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/events.manage.test.ts[2m > [22mPUT/DELETE /api/events/:id & 
+POST /api/events/:id/add-seats (WI-007)[2m > [22mallows admin to delete an event and returns 404 on missing id
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events.manage.test.ts:[2m97:27[22m[39m
+    [90m 95| [39m      
+[33m.[39m[35mdelete[39m([32m`/api/events/[39m[36m${[39mev[33m.[39mid[36m}[39m[32m`[39m)
+    [90m 96| [39m      [33m.[39m[35mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer 
+[39m[36m${[39madminToken[36m}[39m[32m`[39m)[33m;[39m
+    [90m 97| [39m    [34mexpect[39m(delRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   | [39m                          [31m^[39m
+    [90m 98| [39m
+    [90m 99| [39m    [35mconst[39m secondDel [33m=[39m [35mawait[39m [34mrequest[39m(app)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/events.manage.test.ts[2m > [22mPUT/DELETE /api/events/:id & 
+POST /api/events/:id/add-seats (WI-007)[2m > [22mrejects non-admin users with 403 Forbidden on update, delete, and 
+add-seats
+[31m[1mAssertionError[22m: expected 404 to be 403 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events.manage.test.ts:[2m114:23[22m[39m
+    [90m112| [39m      [33m.[39m[35mset[39m([32m'Authorization'[39m[33m,[39m [32m`Bearer 
+[39m[36m${[39muserToken[36m}[39m[32m`[39m)
+    [90m113| [39m      [33m.[39m[34msend[39m({ name[33m:[39m [32m'Hacked'[39m })[33m;[39m
+    [90m114| [39m    [34mexpect[39m(r1[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m403[39m)[33m;[39m
+    [90m   | [39m                      [31m^[39m
+    [90m115| [39m
+    [90m116| [39m    [35mconst[39m r2 [33m=[39m [35mawait[39m [34mrequest[39m(app)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m24 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 11:21:09
+[2m   Duration [22m 10.59s[2m (transform 175ms, setup 0ms, collect 6.14s, tests 2.60s, environment 1ms, prepare 685ms)[22m
+
+
