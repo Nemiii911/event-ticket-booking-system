@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { AuthProvider } from './hooks/useAuth';
 import { LoginPage } from './modules/auth/LoginPage';
 import { RegisterPage } from './modules/auth/RegisterPage';
+import { MyBookingsPage } from './modules/bookings/MyBookingsPage';
 import { EventsDashboardPage } from './modules/events/EventsDashboardPage';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 
@@ -32,6 +33,14 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <EventsDashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/bookings"
+                  element={
+                    <ProtectedRoute>
+                      <MyBookingsPage />
                     </ProtectedRoute>
                   }
                 />
