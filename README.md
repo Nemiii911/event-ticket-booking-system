@@ -2,6 +2,9 @@
 
 A full-stack **MERN + TypeScript** Event Ticket Booking System built using **Test-Driven Development (TDD)**, modular layered architecture, and concurrency-safe MongoDB atomic operations.
 
+- **Live Frontend (Vercel):** https://event-ticket-booking-system-fronten-ebon.vercel.app/
+- **Deployment Guide:** [DEPLOYMENT.md](DEPLOYMENT.md)
+
 ---
 
 ## Features
