@@ -1,24 +1,24 @@
-# Work Item Index
+﻿# Work Item Index
 
 ## Summary Table
 
 | ID | Title | Module | Dependencies | Sequence | Branch Name | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| WI-001 | Project Initialization & Tooling | `infrastructure` | None | 1 | `feature/WI-001-project-setup` | Planned |
-| WI-002 | MongoDB Database Setup & Configuration | `infrastructure` | WI-001 | 2 | `feature/WI-002-database-setup` | Planned |
-| WI-003 | User Registration | `auth` | WI-002 | 3 | `feature/WI-003-user-registration` | Planned |
-| WI-004 | User Login, JWT Middleware & RBAC | `auth` | WI-003 | 4 | `feature/WI-004-user-login-and-jwt` | Planned |
-| WI-005 | Event Creation & Unique Event Code | `events` | WI-004 | 5 | `feature/WI-005-event-creation` | Planned |
-| WI-006 | Event Listing & Multi-Criteria Search | `events` | WI-005 | 6 | `feature/WI-006-event-search` | Planned |
-| WI-007 | Event Update, Delete & Add Seats | `events` | WI-005 | 7 | `feature/WI-007-event-management` | Planned |
-| WI-008 | Ticket Booking & Concurrency Control | `bookings` | WI-004, WI-005 | 8 | `feature/WI-008-ticket-booking` | Planned |
-| WI-009 | Booking History & Cancellation | `bookings` | WI-008 | 9 | `feature/WI-009-booking-cancellation` | Planned |
-| WI-010 | Frontend App Shell, Auth Context & Login/Register UI | `frontend-shell` | WI-001, WI-004 | 10 | `feature/WI-010-frontend-auth` | Planned |
-| WI-011 | Frontend Upcoming Events Dashboard & Search/Filter | `frontend-events` | WI-006, WI-010 | 11 | `feature/WI-011-frontend-events` | Planned |
-| WI-012 | Frontend Ticket Booking Flow | `frontend-events` | WI-008, WI-011 | 12 | `feature/WI-012-frontend-booking` | Planned |
-| WI-013 | Frontend My Bookings & Cancellation UI | `frontend-bookings` | WI-009, WI-010 | 13 | `feature/WI-013-frontend-my-bookings` | Planned |
-| WI-014 | Frontend Admin Event Management UI | `frontend-events` | WI-007, WI-011 | 14 | `feature/WI-014-frontend-admin` | Planned |
-| WI-015 | E2E Tests, Release Script & Final Delivery Artifacts | `infrastructure` | WI-012, WI-013, WI-014 | 15 | `feature/WI-015-e2e-and-delivery` | Planned |
+| WI-001 | Project Initialization & Tooling | `infrastructure` | None | 1 | `feature/WI-001-project-setup` | Completed |
+| WI-002 | MongoDB Database Setup & Configuration | `infrastructure` | WI-001 | 2 | `feature/WI-002-database-setup` | Completed |
+| WI-003 | User Registration | `auth` | WI-002 | 3 | `feature/WI-003-user-registration` | Completed |
+| WI-004 | User Login, JWT Middleware & RBAC | `auth` | WI-003 | 4 | `feature/WI-004-user-login-and-jwt` | Completed |
+| WI-005 | Event Creation & Unique Event Code | `events` | WI-004 | 5 | `feature/WI-005-event-creation` | Completed |
+| WI-006 | Event Listing & Multi-Criteria Search | `events` | WI-005 | 6 | `feature/WI-006-event-search` | Completed |
+| WI-007 | Event Update, Delete & Add Seats | `events` | WI-005 | 7 | `feature/WI-007-event-management` | Completed |
+| WI-008 | Ticket Booking & Concurrency Control | `bookings` | WI-004, WI-005 | 8 | `feature/WI-008-ticket-booking` | Completed |
+| WI-009 | Booking History & Cancellation | `bookings` | WI-008 | 9 | `feature/WI-009-booking-cancellation` | Completed |
+| WI-010 | Frontend App Shell, Auth Context & Login/Register UI | `frontend-shell` | WI-001, WI-004 | 10 | `feature/WI-010-frontend-auth` | Completed |
+| WI-011 | Frontend Upcoming Events Dashboard & Search/Filter | `frontend-events` | WI-006, WI-010 | 11 | `feature/WI-011-frontend-events` | Completed |
+| WI-012 | Frontend Ticket Booking Flow | `frontend-events` | WI-008, WI-011 | 12 | `feature/WI-012-frontend-booking` | Completed |
+| WI-013 | Frontend My Bookings & Cancellation UI | `frontend-bookings` | WI-009, WI-010 | 13 | `feature/WI-013-frontend-my-bookings` | Completed |
+| WI-014 | Frontend Admin Event Management UI | `frontend-events` | WI-007, WI-011 | 14 | `feature/WI-014-frontend-admin` | Completed |
+| WI-015 | E2E Tests, Release Script & Final Delivery Artifacts | `infrastructure` | WI-012, WI-013, WI-014 | 15 | `feature/WI-015-e2e-and-delivery` | Completed |
 
 ## Dependency Graph
 
