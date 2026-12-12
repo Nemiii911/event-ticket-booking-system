@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { getDatabaseStatus } from './config/database.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { AppError } from './shared/errors/AppError.js';
 
 /**
@@ -22,6 +23,8 @@ export function createApp(): Express {
       timestamp: new Date().toISOString(),
     });
   });
+
+  app.use('/api/auth', createAuthRouter());
 
   app.use((req: Request) => {
     throw AppError.notFound(`Route ${req.method} ${req.originalUrl} not found`);
