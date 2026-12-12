@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { AppError } from '../../shared/errors/AppError.js';
 import { signAccessToken } from '../../shared/utils/jwt.js';
 import { IUserRepository } from './user.repository.js';
-import { RegisterDto } from './auth.validators.js';
+import { LoginDto, RegisterDto } from './auth.validators.js';
 import { UserDocument, UserRole } from './user.model.js';
 
 export interface SafeUserDto {
@@ -55,5 +55,28 @@ export class AuthService {
     });
 
     return { user: toSafeUser(created), token };
+  }
+
+  /**
+   * Authenticates an existing user and issues a signed JWT.
+   */
+  async login(dto: LoginDto): Promise<AuthResponseDto> {
+    const user = await this.userRepository.findByEmail(dto.email, true);
+    if (!user) {
+      throw AppError.unauthorized('Invalid email or password');
+    }
+
+    const isMatch = await bcrypt.compare(dto.password, user.passwordHash);
+    if (!isMatch) {
+      throw AppError.unauthorized('Invalid email or password');
+    }
+
+    const token = signAccessToken({
+      sub: user._id.toString(),
+      email: user.email,
+      role: user.role,
+    });
+
+    return { user: toSafeUser(user), token };
   }
 }
