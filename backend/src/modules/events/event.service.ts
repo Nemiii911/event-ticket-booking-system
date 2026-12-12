@@ -1,7 +1,7 @@
 import { AppError } from '../../shared/errors/AppError.js';
 import { EventDocument } from './event.model.js';
 import { IEventRepository } from './event.repository.js';
-import { CreateEventDto } from './event.validators.js';
+import { CreateEventDto, SearchEventsDto } from './event.validators.js';
 
 export interface EventResponseDto {
   id: string;
@@ -47,5 +47,21 @@ export class EventService {
       createdBy: adminUserId,
     });
     return toEventDto(created);
+  }
+
+  /**
+   * Lists all upcoming events sorted chronologically.
+   */
+  async listUpcoming(): Promise<EventResponseDto[]> {
+    const events = await this.eventRepository.findUpcoming(new Date());
+    return events.map(toEventDto);
+  }
+
+  /**
+   * Searches events by name, venue, category, date range, and price range.
+   */
+  async searchEvents(criteria: SearchEventsDto): Promise<EventResponseDto[]> {
+    const events = await this.eventRepository.search(criteria);
+    return events.map(toEventDto);
   }
 }

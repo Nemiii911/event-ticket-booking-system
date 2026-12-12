@@ -1,4 +1,6 @@
+import { FilterQuery } from 'mongoose';
 import { EventDocument, EventModel } from './event.model.js';
+import { SearchEventsDto } from './event.validators.js';
 
 export interface CreateEventRecord {
   eventCode: string;
@@ -15,6 +17,12 @@ export interface IEventRepository {
   findByCode(eventCode: string): Promise<EventDocument | null>;
   findById(id: string): Promise<EventDocument | null>;
   create(input: CreateEventRecord): Promise<EventDocument>;
+  findUpcoming(now: Date): Promise<EventDocument[]>;
+  search(criteria: SearchEventsDto): Promise<EventDocument[]>;
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 export class EventRepository implements IEventRepository {
@@ -32,5 +40,39 @@ export class EventRepository implements IEventRepository {
       eventCode: input.eventCode.trim().toUpperCase(),
       category: input.category.trim().toLowerCase(),
     });
+  }
+
+  async findUpcoming(now: Date): Promise<EventDocument[]> {
+    return EventModel.find({ dateTime: { $gt: now } })
+      .sort({ dateTime: 1 })
+      .exec();
+  }
+
+  async search(criteria: SearchEventsDto): Promise<EventDocument[]> {
+    const filter: FilterQuery<EventDocument> = {};
+
+    if (criteria.name) {
+      filter.name = { $regex: escapeRegex(criteria.name), $options: 'i' };
+    }
+    if (criteria.venue) {
+      filter.venue = { $regex: escapeRegex(criteria.venue), $options: 'i' };
+    }
+    if (criteria.category) {
+      filter.category = criteria.category;
+    }
+    if (criteria.startDate || criteria.endDate) {
+      filter.dateTime = {
+        ...(criteria.startDate ? { $gte: criteria.startDate } : {}),
+        ...(criteria.endDate ? { $lte: criteria.endDate } : {}),
+      };
+    }
+    if (criteria.minPrice !== undefined || criteria.maxPrice !== undefined) {
+      filter.ticketPrice = {
+        ...(criteria.minPrice !== undefined ? { $gte: criteria.minPrice } : {}),
+        ...(criteria.maxPrice !== undefined ? { $lte: criteria.maxPrice } : {}),
+      };
+    }
+
+    return EventModel.find(filter).sort({ dateTime: 1 }).exec();
   }
 }

@@ -38,3 +38,34 @@ export const createEventSchema = z.object({
 });
 
 export type CreateEventDto = z.infer<typeof createEventSchema>;
+
+export const searchEventsSchema = z
+  .object({
+    name: z.string().trim().optional(),
+    venue: z.string().trim().optional(),
+    category: z
+      .string()
+      .trim()
+      .transform((v) => v.toLowerCase())
+      .optional(),
+    startDate: z.coerce.date().optional(),
+    endDate: z.coerce.date().optional(),
+    minPrice: z.coerce.number().min(0).optional(),
+    maxPrice: z.coerce.number().min(0).optional(),
+  })
+  .refine(
+    (q) =>
+      q.minPrice === undefined ||
+      q.maxPrice === undefined ||
+      q.minPrice <= q.maxPrice,
+    { message: 'minPrice must be less than or equal to maxPrice', path: ['minPrice'] }
+  )
+  .refine(
+    (q) =>
+      q.startDate === undefined ||
+      q.endDate === undefined ||
+      q.startDate <= q.endDate,
+    { message: 'startDate must be before or equal to endDate', path: ['startDate'] }
+  );
+
+export type SearchEventsDto = z.infer<typeof searchEventsSchema>;
