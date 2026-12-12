@@ -1,0 +1,87 @@
+﻿
+> event-ticket-booking-system@1.0.0 test
+> npm run test:backend && npm run test:frontend
+
+
+> event-ticket-booking-system@1.0.0 test:backend
+> npm --prefix backend test
+
+
+> event-ticket-booking-backend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+
+ [31m❯[39m tests/health.test.ts [2m([22m[2m0 test[22m[2m)[22m
+
+node.exe : [31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+At C:\Users\praty\AppData\Roaming\npm\npm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m⎯⎯⎯⎯⎯⎯[1m...22m⎯⎯⎯⎯⎯⎯⎯[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[31m[1m[7m FAIL [27m[22m[39m tests/health.test.ts[2m [ tests/health.test.ts ][22m
+[31m[1mError[22m: Failed to load url ../src/app.js (resolved id: ../src/app.js) in 
+C:/Users/praty/Downloads/Event-Ticket-Booking-System/backend/tests/health.test.ts. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m51969:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 11:14:58
+[2m   Duration [22m 423ms[2m (transform 28ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 94ms)[22m
+
+
+
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [31m❯[39m tests/App.test.tsx [2m([22m[2m0 test[22m[2m)[22m
+
+node.exe : [31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+At C:\Users\praty\AppData\Roaming\npm\npm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m⎯⎯⎯⎯⎯⎯[1m...22m⎯⎯⎯⎯⎯⎯⎯[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[31m[1m[7m FAIL [27m[22m[39m tests/App.test.tsx[2m [ tests/App.test.tsx ][22m
+[31m[1mError[22m: Failed to resolve import "../src/App" from "tests/App.test.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend/tests/App.test.tsx[39m:3:16
+[33m  2  |  import { describe, it, expect } from "vitest";
+  3  |  import { render, screen } from "@testing-library/react";
+  4  |  import App from "../src/App";
+     |                   ^
+  5  |  describe("App (WI-001)", () => {
+  6  |    it("renders application shell without crashing", () => {[39m
+[90m [2m❯[22m TransformPluginContext._formatError 
+node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m49258:41[22m[39m
+[90m [2m❯[22m TransformPluginContext.error node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m49253:16[22m[39m
+[90m [2m❯[22m normalizeUrl node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m64307:23[22m[39m
+[90m [2m❯[22m node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m64439:39[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform 
+node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m64366:7[22m[39m
+[90m [2m❯[22m PluginContainer.transform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m49099:18[22m[39m
+[90m [2m❯[22m loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m51978:27[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 11:15:05
+[2m   Duration [22m 2.02s[2m (transform 24ms, setup 177ms, collect 0ms, tests 0ms, environment 829ms, prepare 84ms)[22m
+
+

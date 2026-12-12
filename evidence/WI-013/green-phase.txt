@@ -1,0 +1,38 @@
+﻿
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [32m✓[39m tests/auth.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1399[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mLoginPage validates inputs and logs in via API [33m681[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mRegisterPage validates inputs and registers via API [33m674[2mms[22m[39m
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[90m 155[2mms[22m[39m
+ [32m✓[39m tests/bookings.my.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m tests/events.dashboard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 563[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsDashboardPage (WI-011)[2m > [22mcalls /api/events/search with filter query params when searching [33m403[2mms[22m[39m
+ [32m✓[39m tests/events.booking.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 564[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 11:29:36
+[2m   Duration [22m 6.42s[2m (transform 667ms, setup 1.64s, collect 11.03s, tests 3.01s, environment 7.26s, prepare 4.23s)[22m
+
+
+--- LINT (0) ---
+
+> event-ticket-booking-frontend@1.0.0 lint
+> eslint src tests
+
+
+--- TYPECHECK (0) ---
+
+> event-ticket-booking-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+

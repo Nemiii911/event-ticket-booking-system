@@ -1,0 +1,38 @@
+﻿
+> event-ticket-booking-system@1.0.0 test:frontend
+> npm --prefix frontend test
+
+
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+
+ [32m✓[39m tests/auth.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1386[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mLoginPage validates inputs and logs in via API [33m702[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mRegisterPage validates inputs and registers via API [33m642[2mms[22m[39m
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[90m 78[2mms[22m[39m
+ [32m✓[39m tests/events.dashboard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 453[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsDashboardPage (WI-011)[2m > [22mcalls /api/events/search with filter query params when searching [33m353[2mms[22m[39m
+ [32m✓[39m tests/events.booking.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 538[2mms[22m[39m
+   [33m[2m✓[22m[39m Ticket Booking Flow (WI-012)[2m > [22mopens booking modal, validates quantity, and submits POST /api/events/:id/book [33m333[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 11:27:55
+[2m   Duration [22m 4.77s[2m (transform 361ms, setup 822ms, collect 6.91s, tests 2.45s, environment 3.64s, prepare 2.39s)[22m
+
+
+--- LINT (0) ---
+
+> event-ticket-booking-frontend@1.0.0 lint
+> eslint src tests
+
+
+--- TYPECHECK (0) ---
+
+> event-ticket-booking-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
