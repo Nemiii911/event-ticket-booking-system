@@ -94,10 +94,10 @@ npm run build
 ```
 
 ### Verified Test Summary
-- **Backend (Vitest + Supertest + Real MongoDB):** 10 test files, **35/35 tests passed** (`94.96%` statement/line coverage).
+- **Backend (Vitest + Supertest + Real MongoDB):** 11 test files, **40/40 tests passed** (`96.94%` statement/line coverage).
 - **Frontend (Vitest + React Testing Library):** 6 test files, **13/13 tests passed** (`89.30%` statement/line coverage).
 - **End-to-End (Playwright Chromium against live Express + MongoDB + Vite):** **1/1 full-stack E2E suite passed**.
-- **Linting, Type-check, and Production Build:** Passed with 0 errors.
+- **Linting, Type-check, and Production Build:** Passed with 0 errors and 0 warnings.
 
 ---
 

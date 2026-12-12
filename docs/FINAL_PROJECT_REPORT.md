@@ -14,7 +14,7 @@ All 15 work items (`WI-001` through `WI-015`) were executed on dedicated `featur
 - Patterns documented in `docs/DESIGN_PATTERNS.md`: Repository, Dependency Injection, Strategy, Error Factory (`AppError`), and Frontend Facade.
 
 ## 5. Test Results & Coverage
-- **Backend (Vitest + Supertest + Real MongoDB):** 10 suites, **35 passed** (`94.96%` statement/line coverage, `86.88%` branch coverage).
+- **Backend (Vitest + Supertest + Real MongoDB):** 11 suites, **40 passed** (`96.94%` statement/line coverage, `88.50%` branch coverage).
 - **Frontend (Vitest + RTL):** 6 suites, **13 passed** (`89.30%` statement/line coverage, `80.40%` branch coverage).
 - **E2E (Playwright Chromium):** **1 passed** (full admin create + user register, search, book, My Bookings, cancel flow).
 - **Static Checks & Builds:** `npm run lint`, `npm run typecheck`, and `npm run build` all exited `0`.
