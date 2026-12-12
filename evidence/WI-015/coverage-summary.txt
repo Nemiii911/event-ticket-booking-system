@@ -1,0 +1,149 @@
+﻿=== BACKEND COVERAGE ===
+
+> event-ticket-booking-backend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/backend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/integration/bookings.book.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 984[2mms[22m[39m
+   [33m[2m✓[22m[39m POST /api/events/:id/book (WI-008)[2m > [22mbooks tickets, decrements seatsAvailable, and records historical totalPrice (FR-012, BR-004) [33m335[2mms[22m[39m
+ [32m✓[39m tests/integration/bookings.cancel.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 972[2mms[22m[39m
+   [33m[2m✓[22m[39m GET /api/bookings/me & POST /api/bookings/:id/cancel (WI-009)[2m > [22mGET /api/bookings/me returns only the logged-in user bookings with event details [33m404[2mms[22m[39m
+ [32m✓[39m tests/integration/events.search.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 392[2mms[22m[39m
+ [32m✓[39m tests/integration/events.manage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 826[2mms[22m[39m
+ [32m✓[39m tests/integration/events.create.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 625[2mms[22m[39m
+ [32m✓[39m tests/unit/errorHandler.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/auth.middleware.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.register.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 352[2mms[22m[39m
+ [32m✓[39m tests/integration/auth.login.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 547[2mms[22m[39m
+ [32m✓[39m tests/integration/db.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 62[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m40 passed[39m[22m[90m (40)[39m
+[2m   Start at [22m 12:03:16
+[2m   Duration [22m 20.54s[2m (transform 517ms, setup 0ms, collect 11.21s, tests 4.86s, environment 3ms, prepare 1.25s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.94 |    88.44 |    98.8 |   96.94 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  app.ts           |     100 |      100 |     100 |     100 |                   
+ src/config        |   94.28 |    88.88 |     100 |   94.28 |                   
+  database.ts      |   86.66 |    83.33 |     100 |   86.66 | 8-9               
+  env.ts           |     100 |      100 |     100 |     100 |                   
+ src/middleware    |   94.59 |    88.88 |     100 |   94.59 |                   
+  ...middleware.ts |   86.04 |    83.33 |     100 |   86.04 | 21-23,47-49       
+  errorHandler.ts  |     100 |    88.23 |     100 |     100 | 45,66             
+  ...ateRequest.ts |     100 |      100 |     100 |     100 |                   
+ src/modules/auth  |   98.81 |       96 |   91.66 |   98.81 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  auth.routes.ts   |     100 |      100 |     100 |     100 |                   
+  auth.service.ts  |     100 |      100 |     100 |     100 |                   
+  ...validators.ts |     100 |      100 |     100 |     100 |                   
+  user.model.ts    |     100 |      100 |     100 |     100 |                   
+  ...repository.ts |      92 |       75 |   66.66 |      92 | 30-31             
+ ...dules/bookings |   95.11 |    80.48 |     100 |   95.11 |                   
+  ...controller.ts |   95.74 |       90 |     100 |   95.74 | 35-36             
+  booking.model.ts |     100 |      100 |     100 |     100 |                   
+  ...repository.ts |     100 |      100 |     100 |     100 |                   
+  ...ing.routes.ts |     100 |      100 |     100 |     100 |                   
+  ...ng.service.ts |   90.26 |    73.07 |     100 |   90.26 | ...43-144,158-159 
+  ...validators.ts |     100 |      100 |     100 |     100 |                   
+ ...modules/events |   97.84 |       88 |     100 |   97.84 |                   
+  ...controller.ts |   92.85 |    81.25 |     100 |   92.85 | 38-39,53-54,96-97 
+  event.model.ts   |     100 |      100 |     100 |     100 |                   
+  ...ry-builder.ts |     100 |    78.94 |     100 |     100 | 33-34,41-42       
+  ...repository.ts |     100 |      100 |     100 |     100 |                   
+  event.routes.ts  |     100 |      100 |     100 |     100 |                   
+  event.service.ts |   94.02 |     87.5 |     100 |   94.02 | 84-85,105-106     
+  ...validators.ts |     100 |      100 |     100 |     100 |                   
+ src/shared/errors |     100 |      100 |     100 |     100 |                   
+  AppError.ts      |     100 |      100 |     100 |     100 |                   
+ src/shared/utils  |     100 |      100 |     100 |     100 |                   
+  jwt.ts           |     100 |      100 |     100 |     100 |                   
+ src/types         |       0 |      100 |     100 |       0 |                   
+  express.d.ts     |       0 |      100 |     100 |       0 | 16                
+-------------------|---------|----------|---------|---------|-------------------
+
+=== FRONTEND COVERAGE ===
+
+> event-ticket-booking-frontend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/praty/Downloads/Event-Ticket-Booking-System/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/auth.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2566[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mLoginPage validates inputs and logs in via API [33m1423[2mms[22m[39m
+   [33m[2m✓[22m[39m Frontend Auth & Route Guards (WI-010)[2m > [22mRegisterPage validates inputs and registers via API [33m830[2mms[22m[39m
+ [32m✓[39m tests/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 376[2mms[22m[39m
+   [33m[2m✓[22m[39m App (WI-001)[2m > [22mrenders application shell without crashing [33m367[2mms[22m[39m
+ [32m✓[39m tests/bookings.my.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1261[2mms[22m[39m
+   [33m[2m✓[22m[39m MyBookingsPage (WI-013)[2m > [22mlists bookings and shows Cancel button only on confirmed upcoming bookings [33m892[2mms[22m[39m
+   [33m[2m✓[22m[39m MyBookingsPage (WI-013)[2m > [22mcalls POST /api/bookings/:id/cancel when user cancels an eligible booking [33m363[2mms[22m[39m
+ [32m✓[39m tests/events.dashboard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1988[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsDashboardPage (WI-011)[2m > [22mdisplays upcoming events fetched from /api/events [33m617[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsDashboardPage (WI-011)[2m > [22mcalls /api/events/search with filter query params when searching [33m1366[2mms[22m[39m
+ [32m✓[39m tests/events.booking.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 2477[2mms[22m[39m
+   [33m[2m✓[22m[39m Ticket Booking Flow (WI-012)[2m > [22mdisables Book button for sold-out or past events and enables for available upcoming events [33m1255[2mms[22m[39m
+   [33m[2m✓[22m[39m Ticket Booking Flow (WI-012)[2m > [22mopens booking modal, validates quantity, and submits POST /api/events/:id/book [33m1216[2mms[22m[39m
+ [32m✓[39m tests/events.admin.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 3951[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminDashboardPage (WI-014)[2m > [22mcreates a new event via POST /api/events [33m3231[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminDashboardPage (WI-014)[2m > [22madds seats and deletes an event [33m713[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 12:03:38
+[2m   Duration [22m 20.65s[2m (transform 3.00s, setup 5.68s, collect 61.48s, tests 12.62s, environment 11.96s, prepare 2.13s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    89.3 |     80.4 |   84.52 |    89.3 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.tsx          |     100 |      100 |     100 |     100 |                   
+  vite-env.d.ts    |       0 |        0 |       0 |       0 |                   
+ src/components    |   52.38 |       80 |   66.66 |   52.38 |                   
+  Navbar.tsx       |   52.38 |       80 |   66.66 |   52.38 | 10-12,31-59       
+ src/components/ui |     100 |      100 |     100 |     100 |                   
+  Alert.tsx        |     100 |      100 |     100 |     100 |                   
+  Badge.tsx        |     100 |      100 |     100 |     100 |                   
+  Modal.tsx        |     100 |      100 |     100 |     100 |                   
+ src/hooks         |   84.44 |    81.81 |     100 |   84.44 |                   
+  useAuth.tsx      |   84.44 |    81.81 |     100 |   84.44 | 29-31,43-44,66-67 
+ src/modules/auth  |    88.2 |    47.05 |     100 |    88.2 |                   
+  LoginPage.tsx    |   88.88 |       50 |     100 |   88.88 | 41-44,55-57,73,89 
+  RegisterPage.tsx |   87.62 |    44.44 |     100 |   87.62 | ...8-60,76,92,108 
+ ...dules/bookings |   90.99 |    83.33 |     100 |   90.99 |                   
+  ...kingsPage.tsx |   90.99 |    83.33 |     100 |   90.99 | 25-30,56-58,74    
+ ...bookings/hooks |     100 |      100 |     100 |     100 |                   
+  useMyBookings.ts |     100 |      100 |     100 |     100 |                   
+ ...modules/events |   90.62 |    81.08 |   78.57 |   90.62 |                   
+  ...boardPage.tsx |   89.47 |       70 |      70 |   89.47 | ...47-150,185-187 
+  ...boardPage.tsx |   94.33 |    94.11 |     100 |   94.33 | 40-42             
+ ...nts/components |   93.88 |    82.45 |      75 |   93.88 |                   
+  ...eatsModal.tsx |     100 |       75 |     100 |     100 | 31,64             
+  ...ketsModal.tsx |   88.23 |    71.42 |     100 |   88.23 | 38-40,42-46,58-61 
+  EventCard.tsx    |     100 |      100 |     100 |     100 |                   
+  ...FormModal.tsx |   90.64 |    71.42 |      90 |   90.64 | 7-15,42-48        
+  ...SearchBar.tsx |   97.65 |      100 |      40 |   97.65 | 20-22             
+ ...s/events/hooks |   90.38 |      100 |    92.3 |   90.38 |                   
+  ...dminEvents.ts |   81.13 |      100 |   83.33 |   81.13 | 35-46             
+  ...ookTickets.ts |     100 |      100 |     100 |     100 |                   
+  useEvents.ts     |     100 |      100 |     100 |     100 |                   
+ src/routes        |      70 |       40 |     100 |      70 |                   
+  AdminRoute.tsx   |   63.63 |    33.33 |     100 |   63.63 | 8-9,15-16         
+  ...ctedRoute.tsx |   77.77 |       50 |     100 |   77.77 | 12-13             
+ src/services      |   62.74 |       70 |   66.66 |   62.74 |                   
+  apiClient.ts     |   62.74 |       70 |   66.66 |   62.74 | 3-9,21-22,46-59   
+ src/types         |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------
+
