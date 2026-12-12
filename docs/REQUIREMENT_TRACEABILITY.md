@@ -1,0 +1,45 @@
+# Requirement Traceability Matrix
+
+| Req ID | PDF Page | Description | Module | Work Item | Test Scenarios | Acceptance Criteria | Evidence Location | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| FR-001 | p.1 | User registration (`POST /api/auth/register`) | `auth` | WI-003 | Valid signup, duplicate email, invalid payload, password hashing | User persisted with hashed password, returns 201 + safe user/token | `evidence/WI-003/` | Planned |
+| FR-002 | p.1 | User login (`POST /api/auth/login`) | `auth` | WI-004 | Valid credentials, wrong password, unknown email | Returns 200 + signed JWT + user profile | `evidence/WI-004/` | Planned |
+| FR-003 | p.1 | JWT authentication middleware | `auth` | WI-004 | Missing token, malformed token, expired token, valid token | Protected routes reject 401 without valid JWT | `evidence/WI-004/` | Planned |
+| FR-004 | p.1 | Admin vs User RBAC authorization | `auth` | WI-004 | Regular user calls admin route, admin calls admin route | Non-admin receives 403 Forbidden; admin succeeds | `evidence/WI-004/` | Planned |
+| FR-005 | p.1 | Event model fields (ID, code, name, venue, category, dateTime, ticketPrice, seatsAvailable) | `events` | WI-005 | Schema validation, required fields, non-negative price/seats | Event document stores all required fields with valid types | `evidence/WI-005/` | Planned |
+| FR-006 | p.1 | Create event (`POST /api/events`, Admin only) | `events` | WI-005 | Admin creates valid event, user blocked (403), invalid payload (400) | Admin creates event (201); non-admin rejected | `evidence/WI-005/` | Planned |
+| FR-007 | p.1 | List upcoming events (`GET /api/events`, Protected) | `events` | WI-006 | Unauthenticated (401), returns only future events sorted by date | Past events excluded; upcoming events returned | `evidence/WI-006/` | Planned |
+| FR-008 | p.1 | Search & filter events (`GET /api/events/search`, Protected) | `events` | WI-006 | Filter by name, venue, category, date range, price range, combined | Accurate filtering across all 5 criteria | `evidence/WI-006/` | Planned |
+| FR-009 | p.1 | Update event (`PUT /api/events/:id`, Admin only) | `events` | WI-007 | Admin updates fields, non-admin 403, missing event 404 | Event updated in DB; returns updated event | `evidence/WI-007/` | Planned |
+| FR-010 | p.1 | Delete event (`DELETE /api/events/:id`, Admin only) | `events` | WI-007 | Admin deletes event, non-admin 403, missing event 404 | Event removed (or blocked if active bookings per rule) | `evidence/WI-007/` | Planned |
+| FR-011 | p.1 | Add seats (`POST /api/events/:id/add-seats`, Admin only) | `events` | WI-007 | Admin adds positive seats, <=0 rejected, non-admin 403 | `seatsAvailable` atomically incremented | `evidence/WI-007/` | Planned |
+| FR-012 | p.1 | Book tickets (`POST /api/events/:id/book`, Protected) | `bookings` | WI-008 | Valid booking, seats decrement, concurrent bookings | Booking created (201), `seatsAvailable` reduced atomically | `evidence/WI-008/` | Planned |
+| FR-013 | p.1 | View my bookings (`GET /api/bookings/me`, Protected) | `bookings` | WI-009 | User sees only own bookings, other users' bookings excluded | Returns logged-in user's bookings with event details | `evidence/WI-009/` | Planned |
+| FR-014 | p.1 | Cancel booking (`POST /api/bookings/:id/cancel`, Protected) | `bookings` | WI-009 | Owner cancels before start, seats restored, non-owner 403 | Status becomes `cancelled`, seats restored atomically | `evidence/WI-009/` | Planned |
+| FR-015 | p.2 | Registration & Login UI | `frontend-shell` | WI-010 | Form validation, API error display, token persistence, redirect | Users can register and log in via SPA | `evidence/WI-010/` | Planned |
+| FR-016 | p.2 | Upcoming Events Dashboard UI | `frontend-events` | WI-011 | Loading, empty, error, and populated event states | Displays upcoming events from backend API | `evidence/WI-011/` | Planned |
+| FR-017 | p.2 | Event Search & Filter UI | `frontend-events` | WI-011 | Search by name/venue, filter by category, date, price | UI queries `/api/events/search` and renders results | `evidence/WI-011/` | Planned |
+| FR-018 | p.2 | Event Booking UI ("Book" button & quantity) | `frontend-events` | WI-012 | Book valid quantity, disabled when sold out or past event | Booking submits to backend; updates seats & UI | `evidence/WI-012/` | Planned |
+| FR-019 | p.2 | My Bookings Page & Cancel UI | `frontend-bookings` | WI-013 | Lists user bookings; Cancel disabled if cancelled or past | Cancelling updates status and restores seats | `evidence/WI-013/` | Planned |
+| FR-020 | p.2 | Admin Event Management UI | `frontend-events` | WI-014 | Admin-only routes/forms to add, update, delete, add seats | Non-admins cannot access; admin CRUD works end-to-end | `evidence/WI-014/` | Planned |
+| BR-001 | p.2 | Unique event code on create and update | `events` | WI-005, WI-007 | Duplicate code on create (409), duplicate on update (409) | Rejected with clear error; no duplicate event codes | `evidence/WI-005/`, `evidence/WI-007/` | Planned |
+| BR-002 | p.2 | Ticket count whole number >= 1 and <= seatsAvailable | `bookings` | WI-008 | 0, -1, 1.5, > seatsAvailable | Rejected (400/409); `seatsAvailable` unchanged | `evidence/WI-008/` | Planned |
+| BR-003 | p.2 | Past events cannot be booked | `bookings` | WI-008 | Book event with `dateTime <= now` | Rejected (400); `seatsAvailable` unchanged | `evidence/WI-008/` | Planned |
+| BR-004 | p.2 | Booking stores user, event, tickets, totalPrice, bookedAt, status | `bookings` | WI-008 | Verify persisted fields and historical price snapshot | `totalPrice === ticketPriceAtBooking * tickets` | `evidence/WI-008/` | Planned |
+| BR-005 | p.2 | Only booking owner can cancel, only before event starts | `bookings` | WI-009 | Other user 403, past/started event 400 | Unauthorized or late cancellation rejected | `evidence/WI-009/` | Planned |
+| BR-006 | p.2 | Cancellation restores seats; cannot cancel twice | `bookings` | WI-009 | Cancel twice -> 400/409; seats restored once | Second cancel rejected; seats match original | `evidence/WI-009/` | Planned |
+| NFR-001 | p.1 | Node.js / TypeScript / Express backend | `infrastructure` | WI-001 | Type-check, build, lint | Strict TS compiles cleanly | `evidence/WI-001/` | Planned |
+| NFR-002 | p.1 | Real MongoDB persistence (no in-memory mock DB) | `infrastructure` | WI-002 | Integration tests against real MongoDB instance | Mongoose connects and persists across queries | `evidence/WI-002/` | Planned |
+| NFR-003 | p.2 | HTML5, CSS3, Tailwind, React SPA | `frontend-shell` | WI-001, WI-010 | Vite build, Tailwind styles, Vitest + RTL | Responsive SPA builds and passes component tests | `evidence/WI-001/`, `evidence/WI-010/` | Planned |
+| NFR-004 | p.2 | Visually appealing, responsive UX with states | `frontend-*` | WI-010..014 | Viewport checks, loading/empty/error states | Playwright E2E + screenshots verify UX | `evidence/WI-015/` | Planned |
+| NFR-005 | p.2 | Clean code, SOLID principles, documentation | All | WI-001..015 | Code review, ESLint, `DESIGN_PATTERNS.md` | Thin controllers, repository/service separation | `docs/DESIGN_PATTERNS.md` | Planned |
+| NFR-006 | p.1–2 | Concurrent booking overbooking prevention | `bookings` | WI-008 | Parallel `Promise.all` booking requests exceeding seats | Total booked <= initial seats; no negative seats | `evidence/WI-008/` | Planned |
+| NFR-007 | p.1–2 | Password hashing, JWT, Zod validation, RBAC | `auth` | WI-003, WI-004 | Plaintext never stored, invalid inputs rejected | Security checks pass | `evidence/WI-003/`, `evidence/WI-004/` | Planned |
+| PR-001 | p.2 | TDD Red-Green-Refactor workflow | All | WI-001..015 | Red and Green test logs per WI | Red & Green evidence saved per WI | `evidence/WI-*/` | Planned |
+| PR-002 | p.3–4 | Fresh Git repo, descriptive commits | `infrastructure` | WI-001..015 | `git log` inspection | Fresh repo with feature branches & Conventional Commits | Git history | Planned |
+| PR-003 | p.3 | AI Co-author trailers on AI-assisted commits | `infrastructure` | WI-001..015 | Commit message verification | `Co-authored-by:` trailer present on AI commits | Git history | Planned |
+| PR-004 | p.3 | Mandatory `My AI Usage` section in `README.md` | `infrastructure` | WI-015 | README inspection | Section present with tools, usage, reflection | `README.md` | Planned |
+| PR-005 | p.3–4 | Unedited AI chat history in `prompts/` | `infrastructure` | WI-015 | `prompts/` directory inspection | Complete exported session logs in `prompts/` | `prompts/` | Planned |
+| PR-006 | p.3 | Comprehensive `README.md` with screenshots | `infrastructure` | WI-015 | README inspection | Setup, run, test, API, screenshots included | `README.md` | Planned |
+| PR-007 | p.3 | Test report showing test suite results | `infrastructure` | WI-015 | Backend, frontend, E2E test reports | Generated & linked in `README.md` and `docs/` | `evidence/WI-015/` | Planned |
+| PR-008 | p.3–4 | Public GitHub repo or verified `.bundle` | `infrastructure` | WI-015 | `git bundle verify` | Verified bundle or public repo ready | Repo / Bundle | Planned |
