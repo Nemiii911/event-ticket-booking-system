@@ -1,6 +1,7 @@
 import express, { Express, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import { getDatabaseStatus } from './config/database.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { AppError } from './shared/errors/AppError.js';
 
@@ -17,6 +18,7 @@ export function createApp(): Express {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.status(200).json({
       status: 'ok',
+      database: getDatabaseStatus(),
       timestamp: new Date().toISOString(),
     });
   });
