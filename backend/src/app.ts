@@ -14,8 +14,18 @@ import { AppError } from './shared/errors/AppError.js';
 export function createApp(): Express {
   const app = express();
 
+  const allowedOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
+    : undefined;
+
   app.use(helmet());
-  app.use(cors());
+  app.use(
+    cors(
+      allowedOrigins && allowedOrigins.length > 0
+        ? { origin: allowedOrigins, credentials: true }
+        : undefined
+    )
+  );
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
