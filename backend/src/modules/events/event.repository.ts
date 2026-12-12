@@ -22,6 +22,12 @@ export interface IEventRepository {
   updateById(id: string, data: UpdateEventDto): Promise<EventDocument | null>;
   deleteById(id: string): Promise<EventDocument | null>;
   addSeats(id: string, seats: number): Promise<EventDocument | null>;
+  reserveSeats(
+    id: string,
+    tickets: number,
+    now: Date
+  ): Promise<EventDocument | null>;
+  releaseSeats(id: string, tickets: number): Promise<EventDocument | null>;
 }
 
 function escapeRegex(value: string): string {
@@ -98,6 +104,34 @@ export class EventRepository implements IEventRepository {
     return EventModel.findByIdAndUpdate(
       id,
       { $inc: { seatsAvailable: seats } },
+      { new: true }
+    ).exec();
+  }
+
+  /**
+   * Atomically decrements seatsAvailable only if the event is in the future
+   * and has enough available seats, preventing overbooking under concurrency.
+   */
+  async reserveSeats(
+    id: string,
+    tickets: number,
+    now: Date
+  ): Promise<EventDocument | null> {
+    return EventModel.findOneAndUpdate(
+      {
+        _id: id,
+        dateTime: { $gt: now },
+        seatsAvailable: { $gte: tickets },
+      },
+      { $inc: { seatsAvailable: -tickets } },
+      { new: true }
+    ).exec();
+  }
+
+  async releaseSeats(id: string, tickets: number): Promise<EventDocument | null> {
+    return EventModel.findByIdAndUpdate(
+      id,
+      { $inc: { seatsAvailable: tickets } },
       { new: true }
     ).exec();
   }
