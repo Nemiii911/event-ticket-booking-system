@@ -23,6 +23,7 @@ coverage/
 */coverage/
 playwright-report/
 test-results/
+*.bundle
 
 # OS & IDE
 .DS_Store
